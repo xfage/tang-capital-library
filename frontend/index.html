@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>首都图书馆（模仿）| 唐翊斌 24001010303</title>
+  <meta name="description" content="首都图书馆模仿项目首页：项目信息与页面链接导航，作者唐翊斌 24001010303" />
+  <link rel="stylesheet" href="css/tang_main.css" />
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="tang-bg-canvas" class="tang-bg-canvas"></canvas>
+
+  <div class="tang-page">
+    <header class="tang-header">
+      <div class="tang-brand">
+        <span class="tang-brand__mark">首图</span>
+        <span class="tang-brand__text">
+          首都图书馆
+          <span class="tang-brand__sub">Capital Library · 模仿项目</span>
+        </span>
+      </div>
+      <div class="tang-header__status">
+        <span class="tang-dot"></span>
+        <span id="tang-api-status-text">接口检测中…</span>
+      </div>
+    </header>
+
+    <main class="tang-main">
+      <!-- 项目信息 -->
+      <section class="tang-hero">
+        <p class="tang-hero__eyebrow">Web 应用开发综合实践</p>
+        <h1 class="tang-hero__title">首都图书馆</h1>
+        <p class="tang-hero__desc">
+          以首都图书馆官网为参照，模仿其信息架构与视觉风格，逐步实现馆藏检索、图书详情、读者服务等页面，
+          前端使用原生 HTML / CSS / JavaScript，后端使用 Node.js + Express + MySQL。
+        </p>
+        <ul class="tang-meta">
+          <li class="tang-meta__item">
+            <span class="tang-meta__label">项目名称</span>
+            <span class="tang-meta__value">首都图书馆</span>
+          </li>
+          <li class="tang-meta__item">
+            <span class="tang-meta__label">项目类别</span>
+            <span class="tang-meta__value">模仿</span>
+          </li>
+          <li class="tang-meta__item">
+            <span class="tang-meta__label">姓名</span>
+            <span class="tang-meta__value">唐翊斌</span>
+          </li>
+          <li class="tang-meta__item">
+            <span class="tang-meta__label">学号</span>
+            <span class="tang-meta__value">24001010303</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 页面链接导航 -->
+      <section class="tang-nav-section">
+        <div class="tang-section-head">
+          <h2>页面导航</h2>
+          <p>已完成页面入口，新建页面后在此追加超链接</p>
+        </div>
+
+        <nav class="tang-nav" aria-label="页面链接导航">
+          <a class="tang-card tang-card--active" href="index.html">
+            <span class="tang-card__index">01</span>
+            <span class="tang-card__title">首页</span>
+            <span class="tang-card__file">index.html</span>
+            <span class="tang-card__desc">项目信息总览与全部页面入口</span>
+            <span class="tang-card__tag">当前页面</span>
+          </a>
+
+          <div class="tang-card tang-card--empty">
+            <span class="tang-card__index">02</span>
+            <span class="tang-card__title">待新增</span>
+            <span class="tang-card__file">—</span>
+            <span class="tang-card__desc">后续完成的页面将在此处补充链接入口</span>
+          </div>
+        </nav>
+      </section>
+
+      <!-- 接口自检 -->
+      <section class="tang-api-section">
+        <h2>后端接口自检</h2>
+        <p>统一响应格式 <code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，返回数据与错误均输出到浏览器控制台。</p>
+        <ul id="tang-api-list" class="tang-api-list"></ul>
+      </section>
+    </main>
+
+    <footer class="tang-footer">
+      唐翊斌 · 24001010303 · 首都图书馆（模仿项目） · 前端原生 HTML / CSS / JavaScript · 后端 Node.js + Express
+    </footer>
+  </div>
+
+  <script src="js/tang_bg.js"></script>
+  <script src="js/tang_main.js"></script>
+</body>
+</html>
