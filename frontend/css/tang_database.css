@@ -1,0 +1,221 @@
+/*
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* 数据库连接测试页样式（依赖 tang_main.css 中的变量与基础样式） */
+
+.tang-back-link {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--tang-gold);
+  text-decoration: none;
+  padding: 6px 14px;
+  border: 1px solid var(--tang-border);
+  border-radius: 999px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.tang-back-link:hover {
+  background: rgba(217, 180, 108, 0.12);
+  border-color: rgba(217, 180, 108, 0.5);
+}
+
+.tang-db-main {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+.tang-db-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px 34px 30px;
+  border: 1px solid var(--tang-border);
+  border-radius: 20px;
+  background: rgba(16, 24, 42, 0.78);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  animation: tang-fade-up 0.7s ease both;
+}
+
+.tang-db-title {
+  font-size: 24px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  background: linear-gradient(120deg, #fff3dc 0%, var(--tang-gold) 55%, var(--tang-gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tang-db-desc {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--tang-muted);
+  line-height: 1.75;
+}
+
+.tang-db-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.tang-field {
+  display: grid;
+  gap: 6px;
+}
+
+.tang-field__label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--tang-muted);
+}
+
+.tang-input {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--tang-ink);
+  background: rgba(9, 14, 26, 0.85);
+  border: 1px solid rgba(217, 180, 108, 0.22);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tang-input::placeholder {
+  color: rgba(151, 163, 186, 0.6);
+}
+
+.tang-input:focus {
+  border-color: rgba(217, 180, 108, 0.7);
+  box-shadow: 0 0 0 3px rgba(217, 180, 108, 0.12);
+}
+
+.tang-db-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.tang-btn {
+  flex: 1;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.tang-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tang-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.tang-btn--primary {
+  color: #14100a;
+  background: linear-gradient(120deg, #f0d9a8, var(--tang-gold) 60%, var(--tang-gold-deep));
+  font-weight: 700;
+}
+
+.tang-btn--ghost {
+  color: var(--tang-muted);
+  background: transparent;
+  border-color: var(--tang-border);
+}
+
+.tang-btn--ghost:hover {
+  color: var(--tang-ink);
+  background: rgba(217, 180, 108, 0.08);
+}
+
+/* 结果提示 */
+.tang-alert {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--tang-border);
+  background: rgba(217, 180, 108, 0.06);
+  animation: tang-fade-up 0.35s ease both;
+}
+
+.tang-alert--success {
+  border-color: rgba(78, 201, 141, 0.45);
+  background: rgba(78, 201, 141, 0.1);
+}
+
+.tang-alert--error {
+  border-color: rgba(237, 106, 106, 0.5);
+  background: rgba(184, 64, 63, 0.14);
+}
+
+.tang-alert__title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tang-alert--success .tang-alert__title {
+  color: #6fd8a3;
+}
+
+.tang-alert--error .tang-alert__title {
+  color: #f08c8b;
+}
+
+.tang-alert__detail {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--tang-muted);
+  word-break: break-all;
+}
+
+.tang-alert__list {
+  margin-top: 10px;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #cbd4e5;
+}
+
+.tang-alert__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(217, 180, 108, 0.14);
+}
+
+.tang-alert__list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.tang-alert__list span:first-child {
+  color: var(--tang-muted);
+}
+
+@media (max-width: 720px) {
+  .tang-db-main {
+    margin-top: 28px;
+  }
+
+  .tang-db-card {
+    padding: 24px 20px;
+  }
+
+  .tang-db-actions {
+    flex-direction: column;
+  }
+}

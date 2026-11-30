@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接测试 | 首都图书馆 唐翊斌 24001010303</title>
+  <link rel="stylesheet" href="css/tang_main.css" />
+  <link rel="stylesheet" href="css/tang_database.css" />
+</head>
+<body>
+  <canvas id="tang-bg-canvas" class="tang-bg-canvas"></canvas>
+
+  <div class="tang-page">
+    <header class="tang-header">
+      <div class="tang-brand">
+        <span class="tang-brand__mark">首图</span>
+        <span class="tang-brand__text">
+          首都图书馆
+          <span class="tang-brand__sub">Capital Library · 模仿项目</span>
+        </span>
+      </div>
+      <a class="tang-back-link" href="index.html">← 返回首页</a>
+    </header>
+
+    <main class="tang-db-main">
+      <section class="tang-db-card">
+        <h1 class="tang-db-title">数据库连接测试</h1>
+        <p class="tang-db-desc">
+          输入 MySQL 用户名与密码，验证后端能否连接数据库
+          <code id="tang-db-target">tang_capital_library</code>，连接结果会在此页面提示，同时输出到浏览器控制台。
+        </p>
+
+        <form class="tang-db-form" id="tang-db-form" autocomplete="off">
+          <div class="tang-field">
+            <label class="tang-field__label" for="tang-user">用户名</label>
+            <input class="tang-input" type="text" id="tang-user" name="tangUser" placeholder="请输入数据库用户名，如 root" required />
+          </div>
+
+          <div class="tang-field">
+            <label class="tang-field__label" for="tang-password">密码</label>
+            <input class="tang-input" type="password" id="tang-password" name="tangPassword" placeholder="请输入数据库密码" required />
+          </div>
+
+          <div class="tang-db-actions">
+            <button class="tang-btn tang-btn--primary" type="submit" id="tang-db-submit">连接数据库</button>
+            <button class="tang-btn tang-btn--ghost" type="reset" id="tang-db-reset">重置</button>
+          </div>
+        </form>
+
+        <div class="tang-alert" id="tang-db-result" hidden>
+          <p class="tang-alert__title" id="tang-db-result-title"></p>
+          <p class="tang-alert__detail" id="tang-db-result-detail"></p>
+          <ul class="tang-alert__list" id="tang-db-result-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tang-footer">
+      唐翊斌 · 24001010303 · 首都图书馆（模仿项目） · 数据库连接测试页
+    </footer>
+  </div>
+
+  <script src="js/tang_bg.js"></script>
+  <script src="js/tang_database.js"></script>
+</body>
+</html>
