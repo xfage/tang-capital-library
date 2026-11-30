@@ -35,6 +35,8 @@ goto tang_end
 echo [提示] 后端地址：http://localhost:9303/
 echo [提示] 静态首页：http://localhost:9303/index.html
 echo [提示] 停止服务请在本窗口按 Ctrl+C
+echo [提示] 正在打开浏览器...
+start "" "http://localhost:9303/"
 echo ------------------------------------------------------------
 node server.js
 echo.
