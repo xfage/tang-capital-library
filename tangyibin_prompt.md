@@ -119,3 +119,156 @@ bat文件打开网页
 ```
 
 ---
+
+## 记录 06
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+/spec d:/html/高级网页设计I 三级项目实验指导书.docx d:/html/扩展方案.txt
+完成项目的规划，生成规划文档，暂不实际开发项目，我的项目名称是首都图书馆的模仿与制作，
+根据评分标准规划项目开发文档，我的git仓库地址是 https://github.com/xfage/tang-capital-library
+（同时提供 SiliconFlow 接口地址与模型名 deepseek-ai/DeepSeek-V4-Flash）
+```
+
+**产出与修改**：解析指导书 20 个评分项与扩展方案，确定 PC 端 + 路径 A（Express + MySQL）、前台 10 页 / 后台 9 页、7 张表、40 个接口、3 项扩展（RBAC、SSE+RAG、Canvas 海报+滚动动效），输出 `spec.md`、`tasks.md`、`checklist.md`。
+
+---
+
+## 记录 07
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+上传到git 你需要ssh吗
+```
+
+**产出与修改**：检测到 HTTPS 证书校验失败、SSH 22 端口不可用，改用 `ssh.github.com:443`，在 `~/.ssh/config` 增加 `Host github.com` 映射，远程设为 `git@github.com:xfage/tang-capital-library.git`，分支改名 `main` 并完成首次推送；`.gitignore` 补充忽略 `.trae-html-share-packages/`。
+
+---
+
+## 记录 08
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+根据之前的计划完成项目
+```
+
+**产出与修改**：按 `tasks.md` 实施。先建库：编写 `backend/sql/tang_init.sql` 与 `backend/tools/tang_init_db.js`，创建 7 张表并写入 11+10+12+8+8+8+8 条测试数据；后端补齐统一响应、JWT 鉴权与 RBAC 中间件、内容/用户/收藏/评论/后台 CRUD/统计/日志控制器与模型，全部接口实测通过。
+
+---
+
+## 记录 09
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+建立前端设计系统、公共脚本、本地图标与图片素材，并完成首页、活动列表、活动详情、馆藏列表、馆藏详情。
+```
+
+**产出与修改**：编写 `css/tang_main.css` 设计系统、`css/tang_icons.css`（本地 SVG 蒙版图标）、`js/tang_common.js`（页头页脚组件、fetch 封装、提示、分页、AI 抽屉、滚动渐显）、本地 SVG 素材与 ECharts；完成 `index.html`、`activities.html`、`activity_detail.html`、`books.html`、`book_detail.html` 及脚本，新增 Canvas 海报 `js/tang_poster.js` 与首页粒子动画 `js/tang_bg.js`。
+
+---
+
+## 记录 10
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+实现登录页、注册页、个人中心：验证码登录、JWT 保持、资料修改、收藏列表与取消收藏。
+```
+
+**产出与修改**：新增 `login.html`、`register.html`、`profile.html` 与 `js/tang_auth.js`、`js/tang_profile.js`；登录页接入 `GET /api/auth/captcha` 图形验证码与 redirect 回跳，注册页按后端规则做正则校验，个人中心支持资料修改与收藏分页管理。
+
+---
+
+## 记录 11
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+实现全站搜索结果页与服务指南页，支持关键词高亮、类型过滤与空态引导。
+```
+
+**产出与修改**：新增 `search.html` + `js/tang_search.js`（all/activity/book 切换、URL 同步、关键词高亮、热门词）、`about.html`（开放时间、办证、借阅、交通、楼层导览、常见问题）。
+
+---
+
+## 记录 12
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+实现后台管理端 9 个页面：仪表盘、活动/馆藏/分类管理、用户管理、评论审核、操作日志。
+```
+
+**产出与修改**：新增 `css/tang_admin.css`、`admin/js/tang_admin_common.js`（登录校验 + 角色动态菜单）与 9 个后台页面及脚本；仪表盘 3 个 ECharts 图表全部来自 `/api/admin/stats/overview`，三个实体支持搜索、分页、增删改，用户与日志仅 admin 可见。
+
+---
+
+## 记录 13
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+接入大模型：后端代理 SiliconFlow，实现 SSE 流式问答、站内 RAG 检索与后台内容摘要生成，密钥不得出现在前端。
+```
+
+**产出与修改**：新增 `services/tang_ai_service.js`（关键词 2-gram 检索活动/馆藏 Top3、system 提示词拼接、超时与兜底）与 `controllers/tang_ai_controller.js`（SSE 逐字输出、IP 频率限制、`/api/admin/ai/summary`）；实测流式回答可引用馆内讲座数据，摘要接口返回 JSON 摘要与标签。
+
+---
+
+## 记录 14
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+联调测试、规范自查、修复问题：检查各页面控制台错误、相关推荐为空、动画在无头浏览器不可见等问题。
+```
+
+**产出与修改**：用无头 Chrome + CDP 逐页采集控制台，19 个页面均为 0 错误；详情接口增加同类不足时的跨分类推荐兜底；滚动渐显与数字滚动增加兜底与 `prefers-reduced-motion` 适配；清理调试页 `database.html` 与旧脚本，修正列表排序文案。
+
+---
+
+## 记录 15
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+补齐接口文档、数据库文档与 README，更新 AGENTS 命名约定，提交并推送到 GitHub。
+```
+
+**产出与修改**：重写 `backend/tang_interface.md`（40 个接口的请求参数与响应示例）与 `backend/tang_database.md`（7 张表说明 + 可重建 SQL）；更新 `readme.md`、`AGENTS.md`（表名/类名/变量 `tang_` 前缀，字段使用有意义英文）；提交前核对无密钥、无 `node_modules`。
+
+---
