@@ -1,0 +1,913 @@
+/*
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* ============================================================
+   首都图书馆（模仿）后台管理样式表
+   依赖 tang_main.css 中的设计变量与按钮 / 表单 / 分页 / 弹窗基础类
+   1. 整体布局
+   2. 侧边栏
+   3. 顶栏
+   4. 页面标题与卡片
+   5. 统计卡片与图表
+   6. 表格 / 徽标 / 工具栏
+   7. 表单 / 预览 / 标签 / 开关
+   8. 排行榜与空状态
+   9. 小屏适配
+   ============================================================ */
+
+/* ---------------- 1. 整体布局 ---------------- */
+.tang-admin-body {
+  min-width: 1180px;
+  background: #f3eee4;
+}
+
+.tang-admin {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+.tang-admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tang-admin-content {
+  padding: 26px 30px 64px;
+  flex: 1;
+}
+
+/* ---------------- 2. 侧边栏 ---------------- */
+.tang-admin-side {
+  flex: none;
+  width: 240px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #2f1712 0%, #421310 62%, #35100c 100%);
+  color: #e5d4bf;
+  box-shadow: 4px 0 24px rgba(43, 20, 12, 0.18);
+}
+
+.tang-admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid rgba(233, 217, 197, 0.12);
+}
+
+.tang-admin-brand img {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.tang-admin-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.tang-admin-brand-title {
+  font-family: var(--tang-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #f7e9d4;
+}
+
+.tang-admin-brand-sub {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b99a7d;
+}
+
+.tang-admin-menu {
+  flex: 1;
+  padding: 14px 12px;
+  overflow-y: auto;
+}
+
+.tang-admin-menu-group {
+  display: block;
+  padding: 12px 12px 6px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9d7f66;
+}
+
+.tang-admin-menu-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #d6c0a6;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.tang-admin-menu-link .tang-icon {
+  font-size: 16px;
+}
+
+.tang-admin-menu-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff6e9;
+}
+
+.tang-admin-menu-link.is-active {
+  background: linear-gradient(90deg, rgba(201, 160, 99, 0.26), rgba(201, 160, 99, 0.05));
+  color: #fbeedb;
+}
+
+.tang-admin-menu-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--tang-gold);
+}
+
+.tang-admin-side-foot {
+  padding: 16px 20px 20px;
+  border-top: 1px solid rgba(233, 217, 197, 0.12);
+  font-size: 12px;
+  line-height: 1.8;
+  color: #a98d74;
+}
+
+.tang-admin-side-name {
+  display: block;
+  color: #e0cbb1;
+  letter-spacing: 1px;
+}
+
+/* ---------------- 3. 顶栏 ---------------- */
+.tang-admin-top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 30px;
+  background: rgba(255, 253, 248, 0.96);
+  border-bottom: 1px solid #e9dfd0;
+  backdrop-filter: blur(6px);
+}
+
+.tang-admin-top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--tang-muted);
+  min-width: 0;
+}
+
+.tang-admin-top-left strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tang-text);
+}
+
+.tang-admin-top-sep {
+  color: #cfc2ae;
+}
+
+.tang-admin-top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.tang-admin-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 5px;
+  border: 1px solid #e9dcc8;
+  border-radius: 999px;
+  background: #f7f0e4;
+  font-size: 13px;
+  color: #4a423a;
+}
+
+.tang-admin-user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--tang-red);
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.tang-admin-user-role {
+  padding-left: 8px;
+  border-left: 1px solid #e2d4be;
+  font-size: 11px;
+  color: #8a7b68;
+}
+
+.tang-admin-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: #5c5348;
+  transition: color 0.2s ease;
+}
+
+.tang-admin-top-link:hover {
+  color: var(--tang-red);
+}
+
+/* ---------------- 4. 页面标题与卡片 ---------------- */
+.tang-admin-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.tang-admin-title {
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--tang-red-dark);
+}
+
+.tang-admin-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--tang-muted);
+}
+
+.tang-admin-head-actions {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+
+.tang-admin-card {
+  background: var(--tang-paper);
+  border: 1px solid #ebe1d2;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(78, 40, 20, 0.05);
+  overflow: hidden;
+}
+
+.tang-admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0e7d9;
+}
+
+.tang-admin-card-head h2 {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.tang-admin-card-head span {
+  font-size: 12px;
+  color: var(--tang-muted);
+}
+
+.tang-admin-card-tip {
+  padding: 0 20px 16px;
+  font-size: 12px;
+  color: var(--tang-muted);
+}
+
+/* ---------------- 5. 统计卡片与图表 ---------------- */
+.tang-admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.tang-admin-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--tang-paper);
+  border: 1px solid #ebe1d2;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(78, 40, 20, 0.05);
+}
+
+.tang-admin-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex: none;
+  background: var(--tang-red-soft);
+  color: var(--tang-red);
+}
+
+.tang-admin-stat.is-book .tang-admin-stat-icon {
+  background: #f6efdd;
+  color: #9a7233;
+}
+
+.tang-admin-stat.is-user .tang-admin-stat-icon {
+  background: #e7eef0;
+  color: #4f7b8c;
+}
+
+.tang-admin-stat.is-comment .tang-admin-stat-icon {
+  background: #f3ece6;
+  color: #7d6a4f;
+}
+
+.tang-admin-stat-body {
+  min-width: 0;
+}
+
+.tang-admin-stat-num {
+  font-family: var(--tang-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--tang-text);
+}
+
+.tang-admin-stat-label {
+  font-size: 13px;
+  color: var(--tang-muted);
+}
+
+.tang-admin-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.tang-admin-chart {
+  width: 100%;
+  height: 320px;
+  padding: 4px 6px 8px;
+}
+
+.tang-admin-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+/* ---------------- 6. 表格 / 徽标 / 工具栏 ---------------- */
+.tang-admin-table-wrap {
+  overflow-x: auto;
+}
+
+.tang-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.tang-admin-table thead th {
+  padding: 11px 14px;
+  background: #faf5ec;
+  border-bottom: 1px solid #ece1d0;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #7c7368;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tang-admin-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1e9dc;
+  vertical-align: middle;
+  color: #3f382f;
+}
+
+.tang-admin-table tbody tr:hover {
+  background: #fdf9f2;
+}
+
+.tang-admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tang-admin-cell-title {
+  display: block;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--tang-text);
+}
+
+.tang-admin-cell-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--tang-muted);
+}
+
+.tang-admin-nowrap {
+  white-space: nowrap;
+}
+
+.tang-admin-comment {
+  display: -webkit-box;
+  max-width: 420px;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.65;
+}
+
+.tang-admin-thumb {
+  width: 80px;
+  height: 52px;
+  border-radius: 6px;
+  border: 1px solid #e7ded1;
+  background: #f4ede2;
+  object-fit: cover;
+  display: block;
+}
+
+.tang-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f1ece4;
+  color: #6b6155;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tang-admin-badge.is-publish {
+  background: #e6f0e9;
+  color: #2f6b4f;
+}
+
+.tang-admin-badge.is-draft {
+  background: #f6ecd6;
+  color: #8a6a1f;
+}
+
+.tang-admin-badge.is-pending {
+  background: #fbe9d6;
+  color: #a55b1d;
+}
+
+.tang-admin-badge.is-pass {
+  background: #e6f0e9;
+  color: #2f6b4f;
+}
+
+.tang-admin-badge.is-reject {
+  background: #f8e1dd;
+  color: #a12a1e;
+}
+
+.tang-admin-badge.is-admin {
+  background: #f2e2dc;
+  color: var(--tang-red);
+}
+
+.tang-admin-badge.is-editor {
+  background: #e7edf0;
+  color: #3f6673;
+}
+
+.tang-admin-badge.is-user {
+  background: #efeae2;
+  color: #6b6155;
+}
+
+.tang-admin-badge.is-off {
+  background: #eee9e1;
+  color: #8a8175;
+}
+
+.tang-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0e7d9;
+}
+
+.tang-admin-toolbar .tang-input {
+  width: 210px;
+  height: 38px;
+}
+
+.tang-admin-toolbar .tang-select {
+  width: 156px;
+  height: 38px;
+  padding: 0 10px;
+}
+
+.tang-admin-toolbar .tang-btn {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 13.5px;
+}
+
+.tang-admin-spacer {
+  flex: 1;
+}
+
+.tang-admin-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tang-admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tang-admin-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+  color: var(--tang-red);
+  transition: background 0.2s ease;
+}
+
+.tang-admin-link-btn:hover {
+  background: #f7ece6;
+}
+
+.tang-admin-link-btn.is-danger {
+  color: #a12a1e;
+}
+
+.tang-admin-link-btn.is-danger:hover {
+  background: #faeae6;
+}
+
+.tang-admin-link-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tang-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tang-admin-tab {
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13.5px;
+  color: #6b6155;
+  transition: all 0.2s ease;
+}
+
+.tang-admin-tab:hover {
+  background: #f6efe3;
+}
+
+.tang-admin-tab.is-active {
+  background: var(--tang-red);
+  color: #fff;
+}
+
+.tang-admin-pagination {
+  padding: 4px 20px 6px;
+}
+
+.tang-admin-pagination .tang-pagination {
+  margin: 16px 0 10px;
+}
+
+/* ---------------- 7. 表单 / 预览 / 标签 / 开关 ---------------- */
+.tang-admin-form {
+  padding: 22px 24px 6px;
+}
+
+.tang-admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 22px;
+}
+
+.tang-admin-form-grid .tang-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.tang-admin-form .tang-label {
+  font-weight: 600;
+  color: #3f382f;
+}
+
+.tang-admin-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px 22px;
+  border-top: 1px solid #f0e7d9;
+}
+
+.tang-admin-form-actions .tang-admin-form-tip {
+  font-size: 12px;
+  color: var(--tang-muted);
+}
+
+.tang-admin-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.tang-admin-label-row .tang-label {
+  margin-bottom: 0;
+}
+
+.tang-admin-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--tang-gold);
+  border-radius: 999px;
+  background: #fffaf0;
+  font-size: 12.5px;
+  color: #8a6a1f;
+  transition: all 0.2s ease;
+}
+
+.tang-admin-ai-btn:hover {
+  background: var(--tang-gold-soft);
+}
+
+.tang-admin-ai-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tang-admin-counter {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--tang-muted);
+  text-align: right;
+}
+
+.tang-admin-preview {
+  width: 220px;
+  height: 140px;
+  margin-top: 10px;
+  border: 1px dashed #dccdb6;
+  border-radius: 10px;
+  background: #f7f1e6;
+  overflow: hidden;
+}
+
+.tang-admin-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tang-admin-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  min-height: 24px;
+}
+
+.tang-admin-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f2e7d5;
+  color: #7a5a22;
+  font-size: 12px;
+}
+
+.tang-admin-switch {
+  position: relative;
+  display: inline-flex;
+  width: 44px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+.tang-admin-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tang-admin-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #d9d2c6;
+  transition: background 0.2s ease;
+  pointer-events: none;
+}
+
+.tang-admin-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.tang-admin-switch input:checked + .tang-admin-switch-track {
+  background: #2f6b4f;
+}
+
+.tang-admin-switch input:checked + .tang-admin-switch-track::after {
+  transform: translateX(20px);
+}
+
+.tang-admin-switch input:disabled {
+  cursor: not-allowed;
+}
+
+.tang-admin-switch input:disabled + .tang-admin-switch-track {
+  background: #cfc7ba;
+  opacity: 0.5;
+}
+
+.tang-admin-select-sm {
+  width: 132px;
+  height: 34px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.tang-admin-table .tang-select:disabled {
+  background: #f4efe6;
+  color: #a89a86;
+  cursor: not-allowed;
+}
+
+.tang-modal.tang-admin-modal {
+  width: 520px;
+}
+
+.tang-admin-modal .tang-modal-body {
+  padding: 20px 24px 4px;
+}
+
+.tang-admin-modal .tang-modal-body .tang-field:last-child {
+  margin-bottom: 6px;
+}
+
+/* ---------------- 8. 排行榜与空状态 ---------------- */
+.tang-admin-rank-list {
+  padding: 8px 20px 18px;
+}
+
+.tang-admin-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed #efe6d7;
+  font-size: 14px;
+}
+
+.tang-admin-rank-item:last-child {
+  border-bottom: none;
+}
+
+.tang-admin-rank-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #f3ece0;
+  color: #8a7b68;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.tang-admin-rank-item:nth-child(-n + 3) .tang-admin-rank-num {
+  background: var(--tang-red);
+  color: #fff;
+}
+
+.tang-admin-rank-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tang-admin-rank-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  font-size: 12.5px;
+  color: var(--tang-muted);
+}
+
+.tang-admin-empty {
+  padding: 54px 20px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--tang-muted);
+}
+
+.tang-admin-empty .tang-icon {
+  display: block;
+  margin: 0 auto 8px;
+  font-size: 34px;
+  color: #cbbdaa;
+}
+
+.tang-admin-loading {
+  padding: 46px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #a89a86;
+}
+
+/* ---------------- 9. 小屏适配 ---------------- */
+@media (max-width: 1320px) {
+  .tang-admin-side {
+    width: 210px;
+  }
+
+  .tang-admin-content {
+    padding: 22px 22px 56px;
+  }
+
+  .tang-admin-top {
+    padding: 0 22px;
+  }
+}
