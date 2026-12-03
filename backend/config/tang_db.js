@@ -20,7 +20,9 @@ const tangPool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  // 日期统一以字符串返回，便于前端直接展示
+  dateStrings: true
 });
 
 /** 检测数据库是否可用 */
