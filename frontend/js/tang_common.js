@@ -20,7 +20,8 @@
     { key: 'activities', text: '活动讲座', href: 'activities.html' },
     { key: 'books', text: '馆藏推荐', href: 'books.html' },
     { key: 'search', text: '全站搜索', href: 'search.html' },
-    { key: 'about', text: '服务指南', href: 'about.html' }
+    { key: 'about', text: '服务指南', href: 'about.html' },
+    { key: 'home-mimic', text: '首页（模仿）', href: 'home_mimic.html' }
   ];
 
   /* ---------------- 登录态与请求 ---------------- */
