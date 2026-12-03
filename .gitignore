@@ -19,4 +19,5 @@ Thumbs.db
 
 # 工具临时产出
 .screenshots/
+.trae-html-share-packages/
 *.log
