@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）后台管理——操作日志只读列表，仅系统管理员可访问。">
+  <title>操作日志 | 首都图书馆 · 管理后台</title>
+  <link rel="icon" href="../images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tang_main.css">
+  <link rel="stylesheet" href="../css/tang_icons.css">
+  <link rel="stylesheet" href="../css/tang_admin.css">
+</head>
+<body class="tang-admin-body">
+  <div class="tang-admin">
+    <aside id="tangAdminSide"></aside>
+    <div class="tang-admin-main">
+      <div id="tangAdminTop"></div>
+      <div class="tang-admin-content">
+        <div class="tang-admin-page-head">
+          <div>
+            <h1 class="tang-admin-title">操作日志</h1>
+            <p class="tang-admin-sub">记录后台新增、修改、删除与审核动作，仅系统管理员可查看，不支持编辑</p>
+          </div>
+        </div>
+
+        <section class="tang-admin-card">
+          <div class="tang-admin-toolbar">
+            <input class="tang-input" type="search" id="tangLogKw" placeholder="搜索操作人、动作或详情">
+            <button type="button" class="tang-btn tang-btn-primary" id="tangLogQuery">搜索</button>
+            <button type="button" class="tang-btn tang-btn-plain" id="tangLogReset">重置</button>
+            <span class="tang-admin-spacer"></span>
+            <span class="tang-admin-sub" id="tangLogCount">共 0 条</span>
+          </div>
+
+          <div class="tang-admin-table-wrap">
+            <table class="tang-admin-table">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>操作人</th>
+                  <th>动作</th>
+                  <th>对象</th>
+                  <th>详情</th>
+                  <th>IP</th>
+                </tr>
+              </thead>
+              <tbody id="tangLogBody">
+                <tr><td colspan="6"><div class="tang-admin-loading">数据加载中…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tang-admin-pagination">
+            <div class="tang-pagination" id="tangLogPager"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/tang_common.js"></script>
+  <script src="js/tang_admin_common.js"></script>
+  <script src="js/tang_admin_logs.js"></script>
+</body>
+</html>

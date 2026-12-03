@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）后台管理——活动与馆藏分类的增删改。">
+  <title>分类管理 | 首都图书馆 · 管理后台</title>
+  <link rel="icon" href="../images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tang_main.css">
+  <link rel="stylesheet" href="../css/tang_icons.css">
+  <link rel="stylesheet" href="../css/tang_admin.css">
+</head>
+<body class="tang-admin-body">
+  <div class="tang-admin">
+    <aside id="tangAdminSide"></aside>
+    <div class="tang-admin-main">
+      <div id="tangAdminTop"></div>
+      <div class="tang-admin-content">
+        <div class="tang-admin-page-head">
+          <div>
+            <h1 class="tang-admin-title">分类管理</h1>
+            <p class="tang-admin-sub">活动与馆藏分类的新增、编辑与删除；已被内容引用的分类需先调整内容分类</p>
+          </div>
+        </div>
+
+        <div class="tang-admin-chart-grid">
+          <section class="tang-admin-card">
+            <div class="tang-admin-card-head">
+              <h2>活动分类</h2>
+              <button type="button" class="tang-btn tang-btn-primary tang-btn-sm" id="tangAddActivityCategory">
+                <i class="tang-icon tang-icon-plus"></i>新增活动分类
+              </button>
+            </div>
+            <div class="tang-admin-table-wrap">
+              <table class="tang-admin-table">
+                <thead>
+                  <tr>
+                    <th>排序</th>
+                    <th>分类名称</th>
+                    <th>状态</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="tangActivityCategoryBody">
+                  <tr><td colspan="5"><div class="tang-admin-loading">数据加载中…</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="tang-admin-card">
+            <div class="tang-admin-card-head">
+              <h2>馆藏分类</h2>
+              <button type="button" class="tang-btn tang-btn-primary tang-btn-sm" id="tangAddBookCategory">
+                <i class="tang-icon tang-icon-plus"></i>新增馆藏分类
+              </button>
+            </div>
+            <div class="tang-admin-table-wrap">
+              <table class="tang-admin-table">
+                <thead>
+                  <tr>
+                    <th>排序</th>
+                    <th>分类名称</th>
+                    <th>状态</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="tangBookCategoryBody">
+                  <tr><td colspan="5"><div class="tang-admin-loading">数据加载中…</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tang-modal-mask" id="tangCategoryModalMask">
+    <div class="tang-modal tang-admin-modal" role="dialog" aria-modal="true" aria-labelledby="tangCategoryModalTitle">
+      <div class="tang-modal-head" id="tangCategoryModalTitle">新增分类</div>
+      <div class="tang-modal-body">
+        <div class="tang-field">
+          <label class="tang-label" for="tangCategoryName">分类名称<span class="tang-required">*</span></label>
+          <input class="tang-input" type="text" id="tangCategoryName" maxlength="50" placeholder="如：讲座论坛">
+          <div class="tang-field-error"></div>
+        </div>
+        <div class="tang-field">
+          <label class="tang-label" for="tangCategoryType">分类类型</label>
+          <select class="tang-select" id="tangCategoryType">
+            <option value="activity">活动分类</option>
+            <option value="book">馆藏分类</option>
+          </select>
+        </div>
+        <div class="tang-admin-form-grid">
+          <div class="tang-field">
+            <label class="tang-label" for="tangCategorySort">排序值</label>
+            <input class="tang-input" type="number" id="tangCategorySort" min="0" max="9999" value="10">
+            <div class="tang-field-error"></div>
+          </div>
+          <div class="tang-field">
+            <label class="tang-label" for="tangCategoryStatus">状态</label>
+            <select class="tang-select" id="tangCategoryStatus">
+              <option value="1">启用</option>
+              <option value="0">停用</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="tang-modal-foot">
+        <button type="button" class="tang-btn tang-btn-plain tang-btn-sm" id="tangCategoryCancel">取消</button>
+        <button type="button" class="tang-btn tang-btn-primary tang-btn-sm" id="tangCategorySubmit">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/tang_common.js"></script>
+  <script src="js/tang_admin_common.js"></script>
+  <script src="js/tang_admin_categories.js"></script>
+</body>
+</html>

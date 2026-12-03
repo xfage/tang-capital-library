@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆馆藏详情：作者、出版社、ISBN、馆藏位置与可借状态。">
+  <title>馆藏详情 · 首都图书馆</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <div class="tang-container">
+      <nav class="tang-breadcrumb">
+        <a href="index.html">首页</a>
+        <i class="tang-icon tang-icon-arrow" style="font-size:12px"></i>
+        <a href="books.html">馆藏推荐</a>
+        <i class="tang-icon tang-icon-arrow" style="font-size:12px"></i>
+        <span id="tangCrumb">馆藏详情</span>
+      </nav>
+
+      <div class="tang-detail-layout">
+        <div>
+          <article class="tang-panel" id="tangBookPanel">
+            <div class="tang-skeleton" style="height:36px;width:60%"></div>
+            <div class="tang-skeleton" style="height:280px;margin-top:20px"></div>
+          </article>
+
+          <section class="tang-panel" style="margin-top:22px">
+            <h2 style="font-size:20px;margin-bottom:12px">读者评论</h2>
+            <form class="tang-comment-form" id="tangBookCommentForm">
+              <textarea id="tangBookCommentInput" placeholder="写下你的阅读感受（2~300 字）" maxlength="300"></textarea>
+              <div class="tang-comment-form-foot">
+                <span id="tangBookCommentTip">登录后可发表评论，审核通过后展示</span>
+                <button type="submit" class="tang-btn tang-btn-primary tang-btn-sm">发表评论</button>
+              </div>
+            </form>
+            <div class="tang-comment-list" id="tangBookCommentList"></div>
+            <div class="tang-pagination" id="tangBookCommentPager"></div>
+          </section>
+        </div>
+
+        <aside>
+          <section class="tang-aside-card">
+            <h3><i class="tang-icon tang-icon-book"></i>馆藏信息</h3>
+            <ul class="tang-info-list" id="tangBookInfo">
+              <li><span class="tang-info-label">状态</span><span>加载中…</span></li>
+            </ul>
+          </section>
+          <section class="tang-aside-card">
+            <h3><i class="tang-icon tang-icon-star"></i>同类推荐</h3>
+            <div id="tangBookRelated"><p class="tang-text-muted" style="font-size:13px">正在加载…</p></div>
+          </section>
+          <section class="tang-aside-card">
+            <h3><i class="tang-icon tang-icon-spark"></i>AI 馆员</h3>
+            <p class="tang-text-muted" style="font-size:13px">想找相似的书或了解借阅方式？问问 AI 馆员。</p>
+            <button type="button" class="tang-btn tang-btn-ghost tang-btn-sm tang-btn-block" data-tang-ai-open>向 AI 馆员提问</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script src="js/tang_book_detail.js"></script>
+</body>
+</html>

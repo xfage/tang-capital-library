@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）全站搜索——一次检索，同时命中馆内活动讲座与馆藏图书。">
+  <title>全站搜索 · 首都图书馆</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+  <style>
+    /* 搜索页专属样式：大号搜索框、引导区与热门词标签，其余组件全部复用 tang_main.css */
+    .tang-search-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding: 8px 8px 8px 22px;
+      background: var(--tang-paper);
+      border: 1px solid var(--tang-line);
+      border-radius: 999px;
+      box-shadow: var(--tang-shadow);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tang-search-hero:focus-within {
+      border-color: var(--tang-gold);
+      box-shadow: 0 0 0 3px rgba(201, 160, 99, 0.18), var(--tang-shadow);
+    }
+
+    .tang-search-hero > .tang-icon {
+      font-size: 20px;
+      color: var(--tang-muted);
+    }
+
+    .tang-search-hero input {
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 17px;
+    }
+
+    .tang-search-hero .tang-btn {
+      height: 46px;
+      padding: 0 34px;
+      flex: none;
+    }
+
+    .tang-search-guide {
+      margin-top: 24px;
+      padding: 30px 34px;
+      background: var(--tang-paper);
+      border: 1px solid var(--tang-line);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(80, 45, 20, 0.04);
+    }
+
+    .tang-search-guide h2 {
+      font-size: 20px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .tang-search-hot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tang-search-hot button {
+      padding: 7px 16px;
+      border: 1px solid var(--tang-line);
+      border-radius: 999px;
+      background: #fff;
+      color: #4a423a;
+      font-size: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .tang-search-hot button:hover {
+      border-color: var(--tang-gold);
+      background: var(--tang-gold-soft);
+      color: var(--tang-red-dark);
+    }
+
+    .tang-search-summary {
+      margin-top: 22px;
+      font-size: 14px;
+      color: var(--tang-muted);
+    }
+
+    .tang-search-summary strong {
+      font-family: var(--tang-serif);
+      font-size: 17px;
+      color: var(--tang-red);
+      padding: 0 2px;
+    }
+
+    .tang-search-more {
+      margin-top: 36px;
+      text-align: center;
+    }
+
+    .tang-search-more p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--tang-muted);
+    }
+
+    .tang-search-more-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .tang-search-empty .tang-search-hot {
+      justify-content: center;
+    }
+
+    .tang-search-empty .tang-text-muted {
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <section class="tang-page-head">
+      <div class="tang-container">
+        <h1>全站搜索</h1>
+        <p>一次检索，同时命中馆内活动、讲座与馆藏图书，命中关键词会在结果中高亮显示。</p>
+      </div>
+    </section>
+
+    <div class="tang-container">
+      <div class="tang-breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <span>全站搜索</span>
+      </div>
+
+      <form class="tang-search-hero" id="tangSearchForm" role="search">
+        <i class="tang-icon tang-icon-search"></i>
+        <input type="search" id="tangSearchInput" name="kw" autocomplete="off"
+               placeholder="输入关键词，例如：北京、红楼梦、讲座" aria-label="搜索关键词">
+        <button type="submit" class="tang-btn tang-btn-primary">搜索</button>
+      </form>
+
+      <div class="tang-search-tabs tang-hidden" id="tangSearchTabs">
+        <button type="button" data-type="all" class="is-active">全部</button>
+        <button type="button" data-type="activity">活动讲座</button>
+        <button type="button" data-type="book">馆藏图书</button>
+      </div>
+
+      <div id="tangSearchResult"></div>
+    </div>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script src="js/tang_search.js"></script>
+</body>
+</html>

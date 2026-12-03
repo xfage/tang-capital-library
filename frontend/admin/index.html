@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）后台管理——数据仪表盘，统计活动、馆藏、用户与评论。">
+  <title>仪表盘 | 首都图书馆 · 管理后台</title>
+  <link rel="icon" href="../images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tang_main.css">
+  <link rel="stylesheet" href="../css/tang_icons.css">
+  <link rel="stylesheet" href="../css/tang_admin.css">
+</head>
+<body class="tang-admin-body">
+  <div class="tang-admin">
+    <aside id="tangAdminSide"></aside>
+    <div class="tang-admin-main">
+      <div id="tangAdminTop"></div>
+      <div class="tang-admin-content">
+        <div class="tang-admin-page-head">
+          <div>
+            <h1 class="tang-admin-title">仪表盘</h1>
+            <p class="tang-admin-sub">数据来自 /api/admin/stats/overview，覆盖活动、馆藏、注册用户与待审评论</p>
+          </div>
+          <div class="tang-admin-head-actions">
+            <button type="button" class="tang-btn tang-btn-plain tang-btn-sm" id="tangDashRefresh">
+              <i class="tang-icon tang-icon-arrow"></i>刷新数据
+            </button>
+          </div>
+        </div>
+
+        <div class="tang-admin-stat-grid" id="tangDashStats">
+          <div class="tang-admin-stat">
+            <span class="tang-admin-stat-icon"><i class="tang-icon tang-icon-calendar"></i></span>
+            <span class="tang-admin-stat-body">
+              <span class="tang-admin-stat-num">—</span>
+              <span class="tang-admin-stat-label">活动总数</span>
+            </span>
+          </div>
+          <div class="tang-admin-stat">
+            <span class="tang-admin-stat-icon"><i class="tang-icon tang-icon-book"></i></span>
+            <span class="tang-admin-stat-body">
+              <span class="tang-admin-stat-num">—</span>
+              <span class="tang-admin-stat-label">馆藏总数</span>
+            </span>
+          </div>
+          <div class="tang-admin-stat">
+            <span class="tang-admin-stat-icon"><i class="tang-icon tang-icon-user"></i></span>
+            <span class="tang-admin-stat-body">
+              <span class="tang-admin-stat-num">—</span>
+              <span class="tang-admin-stat-label">注册用户</span>
+            </span>
+          </div>
+          <div class="tang-admin-stat">
+            <span class="tang-admin-stat-icon"><i class="tang-icon tang-icon-chat"></i></span>
+            <span class="tang-admin-stat-body">
+              <span class="tang-admin-stat-num">—</span>
+              <span class="tang-admin-stat-label">待审评论</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="tang-admin-chart-grid">
+          <section class="tang-admin-card">
+            <div class="tang-admin-card-head">
+              <h2>活动分类分布</h2>
+              <span>各分类活动数量</span>
+            </div>
+            <div class="tang-admin-chart" id="tangChartActivityCategory"></div>
+          </section>
+          <section class="tang-admin-card">
+            <div class="tang-admin-card-head">
+              <h2>馆藏分类占比</h2>
+              <span>各分类馆藏比例</span>
+            </div>
+            <div class="tang-admin-chart" id="tangChartBookCategory"></div>
+          </section>
+          <section class="tang-admin-card">
+            <div class="tang-admin-card-head">
+              <h2>近 7 天新增趋势</h2>
+              <span>活动与馆藏每日新增</span>
+            </div>
+            <div class="tang-admin-chart" id="tangChartTrend"></div>
+          </section>
+        </div>
+
+        <div class="tang-admin-rank-grid">
+          <section class="tang-admin-card">
+            <div class="tang-admin-card-head">
+              <h2>浏览量 Top5 活动</h2>
+              <span>按浏览量降序</span>
+            </div>
+            <div class="tang-admin-rank-list" id="tangTopActivities">
+              <div class="tang-admin-loading">数据加载中…</div>
+            </div>
+          </section>
+          <section class="tang-admin-card">
+            <div class="tang-admin-card-head">
+              <h2>浏览量 Top5 馆藏</h2>
+              <span>按浏览量降序</span>
+            </div>
+            <div class="tang-admin-rank-list" id="tangTopBooks">
+              <div class="tang-admin-loading">数据加载中…</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/vendor/echarts.min.js"></script>
+  <script src="../js/tang_common.js"></script>
+  <script src="js/tang_admin_common.js"></script>
+  <script src="js/tang_admin_dashboard.js"></script>
+</body>
+</html>

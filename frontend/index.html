@@ -1,111 +1,208 @@
 <!DOCTYPE html>
-<!--
-姓名：【唐翊斌】 | 学号：【24001010303】 |
-时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
--->
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>首都图书馆（模仿）| 唐翊斌 24001010303</title>
-  <meta name="description" content="首都图书馆模仿项目首页：项目信息与页面链接导航，作者唐翊斌 24001010303" />
-  <link rel="stylesheet" href="css/tang_main.css" />
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）——活动讲座、馆藏推荐与读者服务，课程三级项目。">
+  <title>首都图书馆 · 首页</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
 </head>
 <body>
-  <!-- 背景动画画布 -->
-  <canvas id="tang-bg-canvas" class="tang-bg-canvas"></canvas>
+  <div id="tang-header"></div>
 
-  <div class="tang-page">
-    <header class="tang-header">
-      <div class="tang-brand">
-        <span class="tang-brand__mark">首图</span>
-        <span class="tang-brand__text">
-          首都图书馆
-          <span class="tang-brand__sub">Capital Library · 模仿项目</span>
-        </span>
-      </div>
-      <div class="tang-header__status">
-        <span class="tang-dot"></span>
-        <span id="tang-api-status-text">接口检测中…</span>
-      </div>
-    </header>
+  <main class="tang-main">
+    <!-- 轮播与服务入口 -->
+    <section class="tang-hero">
+      <div class="tang-container">
+        <div class="tang-hero-layout">
+          <div class="tang-carousel" id="tangCarousel">
+            <canvas id="tangHeroCanvas" class="tang-hero-canvas" aria-hidden="true"></canvas>
+            <div class="tang-carousel-track" id="tangCarouselTrack">
+              <div class="tang-carousel-item">
+                <img src="images/tang_banner_1.svg" alt="中轴线与北京城主题宣传图">
+                <div class="tang-carousel-caption">
+                  <h2>京韵书香 · 读懂北京</h2>
+                  <p>从永定门到钟鼓楼，跟随馆藏文献与讲座，重新发现中轴线的历史文脉。</p>
+                </div>
+              </div>
+              <div class="tang-carousel-item">
+                <img src="images/tang_banner_2.svg" alt="古籍与数字阅读主题宣传图">
+                <div class="tang-carousel-caption">
+                  <h2>古籍新生 · 数字阅读</h2>
+                  <p>三万余种电子资源与馆藏古籍影像，在屏幕上与历史相遇。</p>
+                </div>
+              </div>
+              <div class="tang-carousel-item">
+                <img src="images/tang_banner_3.svg" alt="少儿阅读与亲子活动主题宣传图">
+                <div class="tang-carousel-caption">
+                  <h2>书香童年 · 亲子共读</h2>
+                  <p>绘本剧场、亲子工作坊与少儿荐读，陪伴每一次翻页的成长。</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="tang-carousel-btn tang-carousel-prev" id="tangCarouselPrev" aria-label="上一张">
+              <i class="tang-icon tang-icon-arrow"></i>
+            </button>
+            <button type="button" class="tang-carousel-btn tang-carousel-next" id="tangCarouselNext" aria-label="下一张">
+              <i class="tang-icon tang-icon-arrow"></i>
+            </button>
+            <div class="tang-carousel-dots" id="tangCarouselDots"></div>
+          </div>
 
-    <main class="tang-main">
-      <!-- 项目信息 -->
-      <section class="tang-hero">
-        <p class="tang-hero__eyebrow">Web 应用开发综合实践</p>
-        <h1 class="tang-hero__title">首都图书馆</h1>
-        <p class="tang-hero__desc">
-          以首都图书馆官网为参照，模仿其信息架构与视觉风格，逐步实现馆藏检索、图书详情、读者服务等页面，
-          前端使用原生 HTML / CSS / JavaScript，后端使用 Node.js + Express + MySQL。
-        </p>
-        <ul class="tang-meta">
-          <li class="tang-meta__item">
-            <span class="tang-meta__label">项目名称</span>
-            <span class="tang-meta__value">首都图书馆</span>
-          </li>
-          <li class="tang-meta__item">
-            <span class="tang-meta__label">项目类别</span>
-            <span class="tang-meta__value">模仿</span>
-          </li>
-          <li class="tang-meta__item">
-            <span class="tang-meta__label">姓名</span>
-            <span class="tang-meta__value">唐翊斌</span>
-          </li>
-          <li class="tang-meta__item">
-            <span class="tang-meta__label">学号</span>
-            <span class="tang-meta__value">24001010303</span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- 页面链接导航 -->
-      <section class="tang-nav-section">
-        <div class="tang-section-head">
-          <h2>页面导航</h2>
-          <p>已完成页面入口，新建页面后在此追加超链接</p>
+          <div class="tang-hero-side">
+            <a class="tang-service-card" href="about.html">
+              <span class="tang-service-icon"><i class="tang-icon tang-icon-user"></i></span>
+              <span>
+                <strong>读者卡办理</strong>
+                <span>凭有效证件免费办证</span>
+              </span>
+            </a>
+            <a class="tang-service-card" href="books.html">
+              <span class="tang-service-icon"><i class="tang-icon tang-icon-book"></i></span>
+              <span>
+                <strong>馆藏检索与续借</strong>
+                <span>在线查询馆藏位置</span>
+              </span>
+            </a>
+            <a class="tang-service-card" href="activities.html">
+              <span class="tang-service-icon"><i class="tang-icon tang-icon-calendar"></i></span>
+              <span>
+                <strong>活动讲座报名</strong>
+                <span>讲座、展览、少儿活动</span>
+              </span>
+            </a>
+            <a class="tang-service-card" href="javascript:void(0)" data-tang-ai-open>
+              <span class="tang-service-icon"><i class="tang-icon tang-icon-spark"></i></span>
+              <span>
+                <strong>AI 馆员咨询</strong>
+                <span>基于馆藏资料的智能问答</span>
+              </span>
+            </a>
+          </div>
         </div>
 
-        <nav class="tang-nav" aria-label="页面链接导航">
-          <a class="tang-card tang-card--active" href="index.html">
-            <span class="tang-card__index">01</span>
-            <span class="tang-card__title">首页</span>
-            <span class="tang-card__file">index.html</span>
-            <span class="tang-card__desc">项目信息总览与全部页面入口</span>
-            <span class="tang-card__tag">当前页面</span>
+        <div class="tang-quick-grid tang-reveal">
+          <a class="tang-quick-item" href="activities.html">
+            <i class="tang-icon tang-icon-calendar"></i>
+            <span>活动日历</span>
           </a>
-
-          <a class="tang-card" href="database.html">
-            <span class="tang-card__index">02</span>
-            <span class="tang-card__title">数据库连接测试</span>
-            <span class="tang-card__file">database.html</span>
-            <span class="tang-card__desc">输入用户名与密码测试数据库连接，成功与失败均有提示</span>
-            <span class="tang-card__tag">功能页面</span>
+          <a class="tang-quick-item" href="books.html">
+            <i class="tang-icon tang-icon-book"></i>
+            <span>馆藏推荐</span>
           </a>
+          <a class="tang-quick-item" href="search.html">
+            <i class="tang-icon tang-icon-search"></i>
+            <span>全站检索</span>
+          </a>
+          <a class="tang-quick-item" href="about.html">
+            <i class="tang-icon tang-icon-clock"></i>
+            <span>开放时间</span>
+          </a>
+          <a class="tang-quick-item" href="profile.html">
+            <i class="tang-icon tang-icon-star"></i>
+            <span>我的收藏</span>
+          </a>
+          <a class="tang-quick-item" href="about.html">
+            <i class="tang-icon tang-icon-location"></i>
+            <span>交通路线</span>
+          </a>
+        </div>
 
-          <div class="tang-card tang-card--empty">
-            <span class="tang-card__index">03</span>
-            <span class="tang-card__title">待新增</span>
-            <span class="tang-card__file">—</span>
-            <span class="tang-card__desc">后续完成的页面将在此处补充链接入口</span>
+        <div class="tang-notice tang-reveal">
+          <span class="tang-notice-label"><i class="tang-icon tang-icon-spark"></i>馆内公告</span>
+          <div class="tang-notice-track">
+            <span>12 月 6 日起《数字阅读体验展》在一层展览厅开展，周一闭馆 ｜ 12 月 9 日老年读者智能手机培训班开始报名 ｜ 12 月 15 日馆藏古籍特展于三层古籍展厅开幕 ｜ 冬季开放时间调整为 9:00—17:00</span>
           </div>
-        </nav>
-      </section>
+        </div>
+      </div>
+    </section>
 
-      <!-- 接口自检 -->
-      <section class="tang-api-section">
-        <h2>后端接口自检</h2>
-        <p>统一响应格式 <code>{ "code": 0, "msg": "提示信息", "data": {...} }</code>，返回数据与错误均输出到浏览器控制台。</p>
-        <ul id="tang-api-list" class="tang-api-list"></ul>
-      </section>
-    </main>
+    <!-- 近期活动 -->
+    <section class="tang-section tang-reveal">
+      <div class="tang-container">
+        <div class="tang-section-head">
+          <h2 class="tang-section-title">近期活动<span class="tang-section-sub">讲座 · 展览 · 少儿 · 阅读推广</span></h2>
+          <a class="tang-more" href="activities.html">查看全部<i class="tang-icon tang-icon-arrow"></i></a>
+        </div>
+        <div class="tang-card-grid" id="tangHomeActivities">
+          <div class="tang-skeleton"></div>
+          <div class="tang-skeleton"></div>
+          <div class="tang-skeleton"></div>
+        </div>
+      </div>
+    </section>
 
-    <footer class="tang-footer">
-      唐翊斌 · 24001010303 · 首都图书馆（模仿项目） · 前端原生 HTML / CSS / JavaScript · 后端 Node.js + Express
-    </footer>
-  </div>
+    <!-- 数据统计 -->
+    <section class="tang-section tang-reveal">
+      <div class="tang-container">
+        <div class="tang-stats-band" id="tangStatsBand">
+          <div class="tang-stat-item">
+            <div class="tang-stat-num" data-count="812">0</div>
+            <div class="tang-stat-label">馆藏纸质文献（万册）</div>
+          </div>
+          <div class="tang-stat-item">
+            <div class="tang-stat-num" data-count="36">0</div>
+            <div class="tang-stat-label">阅览座位（百个）</div>
+          </div>
+          <div class="tang-stat-item">
+            <div class="tang-stat-num" data-count="128">0</div>
+            <div class="tang-stat-label">年度讲座与活动（场）</div>
+          </div>
+          <div class="tang-stat-item">
+            <div class="tang-stat-num" data-count="42">0</div>
+            <div class="tang-stat-label">可供检索数据库（个）</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- 馆藏推荐 -->
+    <section class="tang-section tang-reveal">
+      <div class="tang-container">
+        <div class="tang-section-head">
+          <h2 class="tang-section-title">馆藏推荐<span class="tang-section-sub">本周热门借阅与馆员荐读</span></h2>
+          <a class="tang-more" href="books.html">进入馆藏<i class="tang-icon tang-icon-arrow"></i></a>
+        </div>
+        <div class="tang-book-grid" id="tangHomeBooks">
+          <div class="tang-skeleton" style="height:380px"></div>
+          <div class="tang-skeleton" style="height:380px"></div>
+          <div class="tang-skeleton" style="height:380px"></div>
+          <div class="tang-skeleton" style="height:380px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 馆员入口 -->
+    <section class="tang-section tang-reveal">
+      <div class="tang-container">
+        <div class="tang-ai-cta">
+          <span class="tang-ai-cta-icon"><i class="tang-icon tang-icon-spark"></i></span>
+          <div>
+            <h3>不知道从哪本书开始？问问 AI 馆员</h3>
+            <p>结合馆内活动与馆藏资料回答你的问题，支持流式输出与多轮追问。</p>
+          </div>
+          <button type="button" class="tang-btn tang-btn-primary" data-tang-ai-open>开始咨询</button>
+        </div>
+        <p class="tang-text-muted" style="font-size:13px;margin-top:14px">
+          快捷入口：
+          <a href="login.html" style="color:#8c1c13">读者登录</a> ·
+          <a href="register.html" style="color:#8c1c13">注册读者卡</a> ·
+          <a href="profile.html" style="color:#8c1c13">个人中心</a> ·
+          <a href="activities.html" style="color:#8c1c13">活动讲座</a> ·
+          <a href="books.html" style="color:#8c1c13">馆藏推荐</a> ·
+          <a href="search.html" style="color:#8c1c13">全站搜索</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
   <script src="js/tang_bg.js"></script>
-  <script src="js/tang_main.js"></script>
+  <script src="js/tang_home.js"></script>
 </body>
 </html>

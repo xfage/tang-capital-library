@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆活动讲座列表：讲座论坛、展览展示、少儿活动、阅读推广、公益培训与艺术演出。">
+  <title>活动讲座 · 首都图书馆</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <section class="tang-page-head">
+      <div class="tang-container">
+        <h1>活动讲座</h1>
+        <p>讲座论坛、展览展示、少儿活动、阅读推广、公益培训与艺术演出，全部免费参与，部分活动需提前报名。</p>
+      </div>
+    </section>
+
+    <div class="tang-container">
+      <nav class="tang-breadcrumb">
+        <a href="index.html">首页</a>
+        <i class="tang-icon tang-icon-arrow" style="font-size:12px"></i>
+        <span>活动讲座</span>
+      </nav>
+
+      <div class="tang-filter-bar">
+        <div class="tang-tabs" id="tangActivityTabs">
+          <button type="button" class="tang-tab is-active" data-category="0">全部活动</button>
+        </div>
+        <form class="tang-filter-search" id="tangActivitySearch">
+          <input type="search" name="kw" placeholder="输入活动名称或地点" aria-label="搜索活动">
+          <button type="submit" class="tang-btn tang-btn-primary tang-btn-sm">搜索</button>
+        </form>
+      </div>
+
+      <div class="tang-result-meta">
+        <span id="tangActivityCount">正在加载活动…</span>
+        <span>按开始时间倒序排列</span>
+      </div>
+
+      <div class="tang-card-grid" id="tangActivityList">
+        <div class="tang-skeleton"></div>
+        <div class="tang-skeleton"></div>
+        <div class="tang-skeleton"></div>
+      </div>
+
+      <div class="tang-pagination" id="tangActivityPager"></div>
+    </div>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script src="js/tang_activities.js"></script>
+</body>
+</html>

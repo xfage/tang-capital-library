@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520">
+
+  <rect width="880" height="520" fill="#f3ead9"/>
+  <rect x="90" y="150" width="700" height="300" rx="8" fill="#8c1c13" opacity="0.9"/>
+  <path d="M60 150 L440 40 L820 150 Z" fill="#6d130d"/>
+  <g fill="#f6efe1">
+    <rect x="130" y="190" width="90" height="220"/>
+    <rect x="250" y="190" width="90" height="220"/>
+    <rect x="370" y="190" width="90" height="220"/>
+    <rect x="490" y="190" width="90" height="220"/>
+    <rect x="610" y="190" width="90" height="220"/>
+  </g>
+  <g fill="#8c1c13" opacity="0.25">
+    <rect x="146" y="210" width="58" height="10"/>
+    <rect x="146" y="232" width="58" height="10"/>
+    <rect x="266" y="210" width="58" height="10"/>
+    <rect x="266" y="232" width="58" height="10"/>
+    <rect x="386" y="210" width="58" height="10"/>
+    <rect x="386" y="232" width="58" height="10"/>
+    <rect x="506" y="210" width="58" height="10"/>
+    <rect x="506" y="232" width="58" height="10"/>
+    <rect x="626" y="210" width="58" height="10"/>
+    <rect x="626" y="232" width="58" height="10"/>
+  </g>
+  <rect x="60" y="450" width="760" height="28" fill="#e2d3bc"/>
+
+</svg>

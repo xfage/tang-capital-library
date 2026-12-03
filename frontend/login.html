@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）读者登录——登录后可收藏活动与馆藏、管理个人资料。">
+  <title>首都图书馆 · 读者登录</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+  <style>
+    /* 本页补充样式：验证码 SVG 自适应、演示账号提示、返回首页按钮间距（公共样式表未改动） */
+    .tang-captcha-img svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tang-captcha-img .tang-captcha-fail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      font-size: 12px;
+      color: #a12a1e;
+    }
+
+    .tang-auth-back {
+      margin-top: 40px;
+    }
+
+    .tang-auth-back .tang-icon {
+      transform: rotate(180deg);
+    }
+
+    .tang-auth-demo {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border: 1px dashed var(--tang-gold);
+      border-radius: 12px;
+      background: #fbf6ec;
+      color: #6b6255;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .tang-auth-demo strong {
+      color: var(--tang-red-dark);
+      letter-spacing: 1px;
+    }
+
+    .tang-auth-demo code {
+      font-family: var(--tang-sans);
+      color: var(--tang-red);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <section class="tang-auth-page">
+      <aside class="tang-auth-aside">
+        <h1>读者登录</h1>
+        <p>首都图书馆（模仿）课程项目提供活动讲座、馆藏推荐与读者服务。登录后可收藏感兴趣的活动与馆藏，在个人中心统一管理你的阅读足迹。</p>
+        <blockquote class="tang-auth-quote">“书卷多情似故人，晨昏忧乐每相亲。”</blockquote>
+        <a class="tang-btn tang-btn-ghost tang-btn-sm tang-auth-back" href="index.html">
+          <i class="tang-icon tang-icon-arrow"></i>返回首页
+        </a>
+      </aside>
+
+      <div class="tang-auth-form-wrap">
+        <div class="tang-auth-card">
+          <h2>欢迎回来</h2>
+          <p class="tang-auth-sub">请使用读者账号登录，继续你的阅读之旅</p>
+
+          <form id="tangLoginForm" novalidate>
+            <div class="tang-field">
+              <label class="tang-label" for="tangLoginUsername">用户名<span class="tang-required">*</span></label>
+              <input class="tang-input" id="tangLoginUsername" name="username" type="text" maxlength="20"
+                     placeholder="请输入用户名" autocomplete="username">
+              <p class="tang-field-error" id="tangLoginUsernameError"></p>
+            </div>
+
+            <div class="tang-field">
+              <label class="tang-label" for="tangLoginPassword">密码<span class="tang-required">*</span></label>
+              <input class="tang-input" id="tangLoginPassword" name="password" type="password" maxlength="20"
+                     placeholder="请输入密码" autocomplete="current-password">
+              <p class="tang-field-error" id="tangLoginPasswordError"></p>
+            </div>
+
+            <div class="tang-field">
+              <label class="tang-label" for="tangLoginCaptchaCode">图形验证码<span class="tang-required">*</span></label>
+              <div class="tang-captcha-row">
+                <input class="tang-input" id="tangLoginCaptchaCode" name="captchaCode" type="text" maxlength="4"
+                       placeholder="请输入右侧 4 位验证码" autocomplete="off">
+                <div class="tang-captcha-img" id="tangLoginCaptchaImg" role="button" tabindex="0"
+                     title="点击刷新验证码" aria-label="点击刷新验证码"></div>
+              </div>
+              <p class="tang-field-error" id="tangLoginCaptchaCodeError"></p>
+            </div>
+
+            <button type="submit" class="tang-btn tang-btn-primary tang-btn-block" id="tangLoginSubmit">登录</button>
+          </form>
+
+          <div class="tang-auth-switch">
+            还没有账号？<a href="register.html" id="tangToRegister">立即注册</a>
+          </div>
+
+          <div class="tang-auth-demo">
+            <strong>答辩演示账号</strong><br>
+            管理员：<code>admin</code> ／ 内容编辑：<code>editor</code> ／ 读者：<code>reader</code><br>
+            以上账号密码均为 <code>123456</code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script src="js/tang_auth.js"></script>
+</body>
+</html>

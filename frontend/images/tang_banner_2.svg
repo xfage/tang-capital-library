@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f3d5c"/>
+      <stop offset="1" stop-color="#5a7396"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="440" fill="url(#g2)"/>
+  <circle cx="980" cy="110" r="150" fill="#ffffff" opacity="0.08"/>
+  <circle cx="1060" cy="330" r="210" fill="#ffffff" opacity="0.06"/>
+  <path d="M0 340 Q300 250 600 330 T1200 300 V440 H0 Z" fill="#e9dcc4" opacity="0.18"/>
+  <path d="M0 390 Q320 320 640 380 T1200 360 V440 H0 Z" fill="#e9dcc4" opacity="0.12"/>
+  <g opacity="0.5" stroke="#e9dcc4" stroke-width="2" fill="none">
+    <path d="M120 120 h120 q12 0 12 12 v120 q0 12 -12 12 h-120 z"/>
+    <path d="M156 120 v144 M192 120 v144 M228 120 v144"/>
+    <path d="M300 150 h160 q10 0 10 10 v92 q0 10 -10 10 h-160 z"/>
+  </g>
+  <rect width="1200" height="440" fill="url(#w2)"/>
+
+</svg>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆馆藏推荐：文学小说、历史文化、科学技术、少儿读物与艺术设计。">
+  <title>馆藏推荐 · 首都图书馆</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <section class="tang-page-head">
+      <div class="tang-container">
+        <h1>馆藏推荐</h1>
+        <p>从经典文学到城市史、从科学通识到少儿绘本，馆员每周为你挑选值得一读的馆藏。</p>
+      </div>
+    </section>
+
+    <div class="tang-container">
+      <nav class="tang-breadcrumb">
+        <a href="index.html">首页</a>
+        <i class="tang-icon tang-icon-arrow" style="font-size:12px"></i>
+        <span>馆藏推荐</span>
+      </nav>
+
+      <div class="tang-filter-bar">
+        <div class="tang-tabs" id="tangBookTabs">
+          <button type="button" class="tang-tab is-active" data-category="0">全部馆藏</button>
+        </div>
+        <form class="tang-filter-search" id="tangBookSearch">
+          <input type="search" name="kw" placeholder="书名、作者或 ISBN" aria-label="搜索馆藏">
+          <button type="submit" class="tang-btn tang-btn-primary tang-btn-sm">搜索</button>
+        </form>
+      </div>
+
+      <div class="tang-result-meta">
+        <span id="tangBookCount">正在加载馆藏…</span>
+        <span>按上架时间倒序排列</span>
+      </div>
+
+      <div class="tang-book-grid" id="tangBookList">
+        <div class="tang-skeleton" style="height:380px"></div>
+        <div class="tang-skeleton" style="height:380px"></div>
+        <div class="tang-skeleton" style="height:380px"></div>
+        <div class="tang-skeleton" style="height:380px"></div>
+      </div>
+
+      <div class="tang-pagination" id="tangBookPager"></div>
+    </div>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script src="js/tang_books.js"></script>
+</body>
+</html>

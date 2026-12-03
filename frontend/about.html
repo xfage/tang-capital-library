@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）服务指南——开放时间、办证指南、借阅规则、交通路线、楼层导览与常见问题。">
+  <title>服务指南 · 首都图书馆</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+  <style>
+    /* 服务指南页专属样式：入口插图区、栏目网格、开放时间表与问答列表，其余复用 tang_main.css */
+    .tang-about-hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 34px;
+      align-items: center;
+      margin-top: 24px;
+      padding: 30px 34px;
+      background: var(--tang-paper);
+      border: 1px solid var(--tang-line);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(80, 45, 20, 0.04);
+    }
+
+    .tang-about-hero h2 {
+      font-size: 26px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .tang-about-hero p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      line-height: 1.95;
+      color: var(--tang-muted);
+    }
+
+    .tang-about-hero img {
+      width: 100%;
+      border: 1px solid var(--tang-line);
+      border-radius: 12px;
+    }
+
+    .tang-about-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tang-about-facts span {
+      padding: 5px 14px;
+      border: 1px solid var(--tang-gold);
+      border-radius: 999px;
+      background: var(--tang-gold-soft);
+      color: var(--tang-red-dark);
+      font-size: 13px;
+    }
+
+    .tang-about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .tang-about-grid .tang-panel {
+      padding: 24px 28px;
+    }
+
+    .tang-about-wide {
+      grid-column: 1 / -1;
+    }
+
+    .tang-about-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .tang-about-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--tang-red-soft);
+      color: var(--tang-red);
+      font-size: 18px;
+      flex: none;
+    }
+
+    .tang-about-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .tang-about-table th,
+    .tang-about-table td {
+      padding: 10px 12px;
+      border-bottom: 1px dashed var(--tang-line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tang-about-table th {
+      width: 118px;
+      white-space: nowrap;
+      font-weight: 400;
+      color: var(--tang-muted);
+    }
+
+    .tang-about-table tr:last-child th,
+    .tang-about-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tang-about-table td strong {
+      color: var(--tang-red-dark);
+    }
+
+    .tang-about-faq li {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--tang-line);
+    }
+
+    .tang-about-faq li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tang-about-faq h3 {
+      margin-bottom: 4px;
+      font-family: var(--tang-sans);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .tang-about-faq p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--tang-muted);
+    }
+
+    .tang-about-note {
+      margin: 14px 0 0;
+      font-size: 12.5px;
+      color: var(--tang-muted);
+    }
+
+    .tang-about-contact .tang-info-list li {
+      font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <section class="tang-page-head">
+      <div class="tang-container">
+        <h1>服务指南</h1>
+        <p>开放时间、办证借阅、交通路线与楼层导览，一次了解清楚到馆前后的全部服务。</p>
+      </div>
+    </section>
+
+    <div class="tang-container">
+      <div class="tang-breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <span>服务指南</span>
+      </div>
+
+      <!-- 入口插图 -->
+      <section class="tang-about-hero tang-reveal">
+        <div>
+          <h2>一座开放的终身学习空间</h2>
+          <p>首都图书馆以“读者第一、服务至上”为宗旨，向社会公众免费开放。办证、借阅、自习、听讲座、看展览，都可以在这里完成。首次到馆建议先阅读下方的办证指南与借阅规则，再按楼层导览找到想去的阅览区。</p>
+          <div class="tang-about-facts">
+            <span>凭有效证件免费办证</span>
+            <span>每周开放 6 天</span>
+            <span>3600 个阅览座位</span>
+            <span>无障碍通道与轮椅借用</span>
+          </div>
+        </div>
+        <img src="images/tang_about.svg" alt="首都图书馆建筑插图">
+      </section>
+
+      <div class="tang-about-grid">
+        <!-- 1. 开放时间 -->
+        <section class="tang-panel tang-reveal">
+          <h2 class="tang-about-title">
+            <span class="tang-about-icon"><i class="tang-icon tang-icon-clock"></i></span>开放时间
+          </h2>
+          <table class="tang-about-table">
+            <tbody>
+              <tr>
+                <th>周二至周日</th>
+                <td><strong>9:00—17:00</strong>（16:30 停止入馆）</td>
+              </tr>
+              <tr>
+                <th>周一</th>
+                <td>闭馆（设备维护与场馆保洁），自助还书机正常使用</td>
+              </tr>
+              <tr>
+                <th>法定节假日</th>
+                <td>另行公告，请留意馆内公告与首页通知</td>
+              </tr>
+              <tr>
+                <th>自助还书</th>
+                <td>每日 7:00—22:00，位于一层东侧还书处</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="tang-about-note">寒暑假与考试季会适当延长自习区开放时间，具体以当期公告为准。</p>
+        </section>
+
+        <!-- 2. 办证指南 -->
+        <section class="tang-panel tang-reveal">
+          <h2 class="tang-about-title">
+            <span class="tang-about-icon"><i class="tang-icon tang-icon-user"></i></span>办证指南
+          </h2>
+          <ul class="tang-info-list">
+            <li><span class="tang-info-label">办证证件</span><span>本人有效身份证件原件（身份证、护照、军官证、港澳台居民居住证等）</span></li>
+            <li><span class="tang-info-label">办证费用</span><span>免费办理，不收取押金</span></li>
+            <li><span class="tang-info-label">办理地点</span><span>一层总服务台，周二至周日 9:00—16:30</span></li>
+            <li><span class="tang-info-label">读者卡功能</span><span>外借图书、预约活动、使用电子阅览区、在线续借与收藏管理</span></li>
+            <li><span class="tang-info-label">有效期</span><span>自办证之日起 3 年，到期可免费延期</span></li>
+            <li><span class="tang-info-label">挂失与补办</span><span>卡片遗失请致电 010-6735 8123 挂失，再持证件到馆补办，工本费 10 元</span></li>
+          </ul>
+        </section>
+
+        <!-- 3. 借阅规则 -->
+        <section class="tang-panel tang-reveal">
+          <h2 class="tang-about-title">
+            <span class="tang-about-icon"><i class="tang-icon tang-icon-book"></i></span>借阅规则
+          </h2>
+          <ul class="tang-info-list">
+            <li><span class="tang-info-label">外借册数</span><span>每证最多同时外借 5 册</span></li>
+            <li><span class="tang-info-label">借阅期限</span><span>借期 30 天，自借出当日起计算</span></li>
+            <li><span class="tang-info-label">图书续借</span><span>可续借 1 次，续借期 15 天；逾期未还不可续借</span></li>
+            <li><span class="tang-info-label">逾期处理</span><span>逾期后暂停外借权限，归还后自动恢复；逾期超过 90 天请到总服务台处理</span></li>
+            <li><span class="tang-info-label">馆内阅览</span><span>阅览区文献凭读者卡登记取阅，阅毕请放回原架位或交还服务台</span></li>
+            <li><span class="tang-info-label">损坏与遗失</span><span>按图书定价赔偿，多卷成套图书按全套价格计算</span></li>
+          </ul>
+        </section>
+
+        <!-- 4. 交通路线 -->
+        <section class="tang-panel tang-reveal">
+          <h2 class="tang-about-title">
+            <span class="tang-about-icon"><i class="tang-icon tang-icon-location"></i></span>交通路线
+          </h2>
+          <ul class="tang-info-list">
+            <li><span class="tang-info-label">本馆地址</span><span>北京市朝阳区东三环南路 88 号</span></li>
+            <li><span class="tang-info-label">地铁</span><span>10 号线十里河站 B 口出，步行约 600 米；14 号线十里河站 E 口出，步行约 700 米</span></li>
+            <li><span class="tang-info-label">公交</span><span>28 路、53 路、300 路、680 路“十里河桥北”站下车即到</span></li>
+            <li><span class="tang-info-label">自驾停车</span><span>馆内地下停车场车位有限，读者凭当天借阅凭条可享 2 小时免费，建议绿色出行</span></li>
+            <li><span class="tang-info-label">无障碍通行</span><span>一层东侧设无障碍坡道与专用电梯，总服务台可免费借用轮椅</span></li>
+          </ul>
+        </section>
+
+        <!-- 5. 楼层导览 -->
+        <section class="tang-panel tang-about-wide tang-reveal">
+          <h2 class="tang-about-title">
+            <span class="tang-about-icon"><i class="tang-icon tang-icon-dashboard"></i></span>楼层导览
+          </h2>
+          <ul class="tang-info-list">
+            <li><span class="tang-info-label">一层</span><span>总服务台、展览厅、自助还书区、读者餐厅</span></li>
+            <li><span class="tang-info-label">二层</span><span>少儿借阅区、电子阅览室、亲子阅读角</span></li>
+            <li><span class="tang-info-label">三层</span><span>中文图书借阅区、地方文献阅览室、古籍展厅</span></li>
+            <li><span class="tang-info-label">四层</span><span>自然科学书库、艺术阅览区、自习区</span></li>
+          </ul>
+          <p class="tang-about-note">各层均设检索终端与自助复印设备；古籍展厅需在一层总服务台登记后集体入场。</p>
+        </section>
+
+        <!-- 6. 常见问题 -->
+        <section class="tang-panel tang-about-wide tang-reveal">
+          <h2 class="tang-about-title">
+            <span class="tang-about-icon"><i class="tang-icon tang-icon-chat"></i></span>常见问题
+          </h2>
+          <ul class="tang-about-faq">
+            <li>
+              <h3>如何续借图书？</h3>
+              <p>登录本站“个人中心”进入借阅记录即可在线续借，也可到一层总服务台或致电 010-6735 8123 办理。每册图书仅可续借 1 次，续借期 15 天，已逾期的图书不能续借。</p>
+            </li>
+            <li>
+              <h3>能否带包入馆？</h3>
+              <p>可以。双肩包、手提袋等随身携带物品请配合安检，大型行李箱与拉杆箱请寄存至一层免费寄存柜，贵重物品请自行保管。</p>
+            </li>
+            <li>
+              <h3>是否提供自习座位？</h3>
+              <p>提供。二层至四层阅览区共设 3600 个阅览座位，凭读者卡登记使用；考试季与周末座位紧张，建议开馆后尽早到馆。</p>
+            </li>
+            <li>
+              <h3>如何预约活动？</h3>
+              <p>在“活动讲座”栏目选择场次并在详情页报名，名额有限、先到先得；部分亲子活动需同时为儿童与陪同家长报名。活动开始前 15 分钟停止入场。</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 联系信息 -->
+        <section class="tang-panel tang-about-wide tang-about-contact tang-reveal">
+          <h2 class="tang-about-title">
+            <span class="tang-about-icon"><i class="tang-icon tang-icon-user"></i></span>联系我们
+          </h2>
+          <ul class="tang-info-list">
+            <li><span class="tang-info-label">总服务台电话</span><span>010-6735 8123</span></li>
+            <li><span class="tang-info-label">咨询邮箱</span><span>service@tanglib.cn</span></li>
+            <li><span class="tang-info-label">馆舍地址</span><span>北京市朝阳区东三环南路 88 号</span></li>
+            <li><span class="tang-info-label">服务时间</span><span>周二至周日 9:00—17:00（周一闭馆）</span></li>
+          </ul>
+          <p class="tang-about-note">以上电话、邮箱与地址为课程演示信息，非首都图书馆官方联系方式。</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      Tang.init({ active: 'about' });
+    })();
+  </script>
+</body>
+</html>

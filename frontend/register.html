@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）读者注册——免费注册读者账号，收藏活动讲座与馆藏推荐。">
+  <title>首都图书馆 · 读者注册</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+  <style>
+    /* 本页补充样式：返回首页按钮间距与注册说明（公共样式表未改动） */
+    .tang-auth-back {
+      margin-top: 40px;
+    }
+
+    .tang-auth-back .tang-icon {
+      transform: rotate(180deg);
+    }
+
+    .tang-auth-tip {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--tang-gold);
+      background: #fbf6ec;
+      border-radius: 8px;
+      color: var(--tang-muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+  </style>
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <section class="tang-auth-page">
+      <aside class="tang-auth-aside">
+        <h1>读者注册</h1>
+        <p>在线注册即可获得读者账号，用于收藏活动讲座与馆藏推荐、维护个人资料。本页为《高级网页设计 I》课程项目的模仿实现，注册信息仅保存在课程数据库中。</p>
+        <blockquote class="tang-auth-quote">“立身以立学为先，立学以读书为本。”</blockquote>
+        <a class="tang-btn tang-btn-ghost tang-btn-sm tang-auth-back" href="index.html">
+          <i class="tang-icon tang-icon-arrow"></i>返回首页
+        </a>
+      </aside>
+
+      <div class="tang-auth-form-wrap">
+        <div class="tang-auth-card">
+          <h2>创建读者账号</h2>
+          <p class="tang-auth-sub">填写以下信息，带 <span class="tang-required">*</span> 的为必填项</p>
+
+          <form id="tangRegisterForm" novalidate>
+            <div class="tang-field">
+              <label class="tang-label" for="tangRegUsername">用户名<span class="tang-required">*</span></label>
+              <input class="tang-input" id="tangRegUsername" name="username" type="text" maxlength="20"
+                     placeholder="字母开头，4~20 位字母、数字或下划线" autocomplete="username">
+              <p class="tang-field-error" id="tangRegUsernameError"></p>
+            </div>
+
+            <div class="tang-field">
+              <label class="tang-label" for="tangRegNickname">昵称<span class="tang-required">*</span></label>
+              <input class="tang-input" id="tangRegNickname" name="nickname" type="text" maxlength="20"
+                     placeholder="2~20 个字符，将展示在个人中心" autocomplete="nickname">
+              <p class="tang-field-error" id="tangRegNicknameError"></p>
+            </div>
+
+            <div class="tang-form-row">
+              <div class="tang-field">
+                <label class="tang-label" for="tangRegPassword">密码<span class="tang-required">*</span></label>
+                <input class="tang-input" id="tangRegPassword" name="password" type="password" maxlength="20"
+                       placeholder="6~20 位，含字母与数字" autocomplete="new-password">
+                <p class="tang-field-error" id="tangRegPasswordError"></p>
+              </div>
+              <div class="tang-field">
+                <label class="tang-label" for="tangRegConfirm">确认密码<span class="tang-required">*</span></label>
+                <input class="tang-input" id="tangRegConfirm" name="confirmPassword" type="password" maxlength="20"
+                       placeholder="请再次输入密码" autocomplete="new-password">
+                <p class="tang-field-error" id="tangRegConfirmError"></p>
+              </div>
+            </div>
+
+            <div class="tang-form-row">
+              <div class="tang-field">
+                <label class="tang-label" for="tangRegEmail">邮箱</label>
+                <input class="tang-input" id="tangRegEmail" name="email" type="text" maxlength="60"
+                       placeholder="选填，如 tang@example.com" autocomplete="email">
+                <p class="tang-field-error" id="tangRegEmailError"></p>
+              </div>
+              <div class="tang-field">
+                <label class="tang-label" for="tangRegPhone">手机号</label>
+                <input class="tang-input" id="tangRegPhone" name="phone" type="text" maxlength="11"
+                       placeholder="选填，11 位手机号" autocomplete="tel">
+                <p class="tang-field-error" id="tangRegPhoneError"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="tang-btn tang-btn-primary tang-btn-block" id="tangRegisterSubmit">注册</button>
+          </form>
+
+          <div class="tang-auth-switch">
+            已有账号？<a href="login.html" id="tangToLogin">立即登录</a>
+          </div>
+
+          <div class="tang-auth-tip">
+            密码需同时包含字母与数字，可用下划线、@、#、. 等符号；注册成功后会自动跳转到登录页。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script src="js/tang_auth.js"></script>
+</body>
+</html>

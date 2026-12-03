@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）个人中心——维护读者资料，管理收藏的活动讲座与馆藏推荐。">
+  <title>首都图书馆 · 个人中心</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_main.css">
+  <link rel="stylesheet" href="css/tang_icons.css">
+  <style>
+    /* 本页补充样式：资料信息列表间距、收藏条目元信息与面板标题（公共样式表未改动） */
+    .tang-profile-info-list {
+      margin-bottom: 26px;
+    }
+
+    .tang-profile-avatar img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tang-fav-meta {
+      margin-top: 8px;
+    }
+
+    .tang-profile-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .tang-profile-panel-head h2 {
+      margin-bottom: 0;
+    }
+
+    .tang-profile-panel-head > span {
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tang-header"></div>
+
+  <main class="tang-main">
+    <section class="tang-page-head">
+      <div class="tang-container">
+        <h1>个人中心</h1>
+        <p>维护你的读者资料，管理收藏的活动讲座与馆藏推荐。</p>
+      </div>
+    </section>
+
+    <div class="tang-container">
+      <div class="tang-breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <span>个人中心</span>
+      </div>
+
+      <div class="tang-profile-layout">
+        <aside class="tang-profile-side">
+          <div class="tang-profile-avatar">
+            <img src="images/tang_avatar.svg" alt="读者头像">
+          </div>
+          <div class="tang-profile-name" id="tangProfileName">读者</div>
+          <div class="tang-profile-role" id="tangProfileRole">读者</div>
+          <nav class="tang-profile-nav">
+            <button type="button" class="is-active" data-tang-panel="info">
+              <i class="tang-icon tang-icon-user"></i>资料设置
+            </button>
+            <button type="button" data-tang-panel="fav">
+              <i class="tang-icon tang-icon-star"></i>我的收藏
+            </button>
+          </nav>
+        </aside>
+
+        <section class="tang-profile-panel" id="tangPanelInfo">
+          <h2>资料设置</h2>
+          <ul class="tang-info-list tang-profile-info-list">
+            <li><span class="tang-info-label">用户名（只读）</span><span id="tangInfoUsername">-</span></li>
+            <li><span class="tang-info-label">账号角色</span><span id="tangInfoRole">-</span></li>
+            <li><span class="tang-info-label">注册时间</span><span id="tangInfoCreated">-</span></li>
+          </ul>
+
+          <form id="tangProfileForm" novalidate>
+            <div class="tang-field">
+              <label class="tang-label" for="tangProfileNickname">昵称<span class="tang-required">*</span></label>
+              <input class="tang-input" id="tangProfileNickname" name="nickname" type="text" maxlength="20"
+                     placeholder="2~20 个字符" autocomplete="nickname">
+              <p class="tang-field-error" id="tangProfileNicknameError"></p>
+            </div>
+
+            <div class="tang-form-row">
+              <div class="tang-field">
+                <label class="tang-label" for="tangProfileEmail">邮箱</label>
+                <input class="tang-input" id="tangProfileEmail" name="email" type="text" maxlength="60"
+                       placeholder="选填，如 tang@example.com" autocomplete="email">
+                <p class="tang-field-error" id="tangProfileEmailError"></p>
+              </div>
+              <div class="tang-field">
+                <label class="tang-label" for="tangProfilePhone">手机号</label>
+                <input class="tang-input" id="tangProfilePhone" name="phone" type="text" maxlength="11"
+                       placeholder="选填，11 位手机号" autocomplete="tel">
+                <p class="tang-field-error" id="tangProfilePhoneError"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="tang-btn tang-btn-primary" id="tangProfileSubmit">保存修改</button>
+          </form>
+        </section>
+
+        <section class="tang-profile-panel tang-hidden" id="tangPanelFav">
+          <div class="tang-profile-panel-head">
+            <h2>我的收藏</h2>
+            <span class="tang-text-muted" id="tangFavTotal">共 0 条</span>
+          </div>
+          <div id="tangFavList"></div>
+          <div class="tang-pagination" id="tangFavPagination"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="tang-footer"></div>
+
+  <script src="js/tang_common.js"></script>
+  <script src="js/tang_profile.js"></script>
+</body>
+</html>

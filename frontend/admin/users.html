@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）后台管理——用户角色与状态管理，仅系统管理员可访问。">
+  <title>用户管理 | 首都图书馆 · 管理后台</title>
+  <link rel="icon" href="../images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tang_main.css">
+  <link rel="stylesheet" href="../css/tang_icons.css">
+  <link rel="stylesheet" href="../css/tang_admin.css">
+</head>
+<body class="tang-admin-body">
+  <div class="tang-admin">
+    <aside id="tangAdminSide"></aside>
+    <div class="tang-admin-main">
+      <div id="tangAdminTop"></div>
+      <div class="tang-admin-content">
+        <div class="tang-admin-page-head">
+          <div>
+            <h1 class="tang-admin-title">用户管理</h1>
+            <p class="tang-admin-sub">调整读者角色与账号状态；当前登录账号不可修改自己，避免误操作导致后台失联</p>
+          </div>
+        </div>
+
+        <section class="tang-admin-card">
+          <div class="tang-admin-toolbar">
+            <input class="tang-input" type="search" id="tangUserKw" placeholder="搜索用户名、昵称或邮箱">
+            <select class="tang-select" id="tangUserRole">
+              <option value="">全部角色</option>
+              <option value="admin">系统管理员</option>
+              <option value="editor">内容编辑</option>
+              <option value="user">普通读者</option>
+            </select>
+            <button type="button" class="tang-btn tang-btn-primary" id="tangUserQuery">查询</button>
+            <button type="button" class="tang-btn tang-btn-plain" id="tangUserReset">重置</button>
+            <span class="tang-admin-spacer"></span>
+            <span class="tang-admin-sub" id="tangUserCount">共 0 条</span>
+          </div>
+
+          <div class="tang-admin-table-wrap">
+            <table class="tang-admin-table">
+              <thead>
+                <tr>
+                  <th>用户</th>
+                  <th>昵称</th>
+                  <th>邮箱</th>
+                  <th>手机</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="tangUserBody">
+                <tr><td colspan="8"><div class="tang-admin-loading">数据加载中…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tang-admin-pagination">
+            <div class="tang-pagination" id="tangUserPager"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/tang_common.js"></script>
+  <script src="js/tang_admin_common.js"></script>
+  <script src="js/tang_admin_users.js"></script>
+</body>
+</html>

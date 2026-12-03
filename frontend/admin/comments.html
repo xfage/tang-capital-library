@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）后台管理——读者评论审核，支持状态切换与关键词搜索。">
+  <title>评论审核 | 首都图书馆 · 管理后台</title>
+  <link rel="icon" href="../images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tang_main.css">
+  <link rel="stylesheet" href="../css/tang_icons.css">
+  <link rel="stylesheet" href="../css/tang_admin.css">
+</head>
+<body class="tang-admin-body">
+  <div class="tang-admin">
+    <aside id="tangAdminSide"></aside>
+    <div class="tang-admin-main">
+      <div id="tangAdminTop"></div>
+      <div class="tang-admin-content">
+        <div class="tang-admin-page-head">
+          <div>
+            <h1 class="tang-admin-title">评论审核</h1>
+            <p class="tang-admin-sub">读者在活动与馆藏详情页提交的评论需审核通过后才会公开展示</p>
+          </div>
+        </div>
+
+        <section class="tang-admin-card">
+          <div class="tang-admin-toolbar">
+            <div class="tang-admin-tabs" id="tangCommentTabs">
+              <button type="button" class="tang-admin-tab is-active" data-status="">全部</button>
+              <button type="button" class="tang-admin-tab" data-status="0">待审核</button>
+              <button type="button" class="tang-admin-tab" data-status="1">已通过</button>
+              <button type="button" class="tang-admin-tab" data-status="2">已拒绝</button>
+            </div>
+            <span class="tang-admin-spacer"></span>
+            <div class="tang-admin-search">
+              <input class="tang-input" type="search" id="tangCommentKw" placeholder="搜索评论内容">
+              <button type="button" class="tang-btn tang-btn-primary" id="tangCommentQuery">搜索</button>
+              <span class="tang-admin-sub" id="tangCommentCount">共 0 条</span>
+            </div>
+          </div>
+
+          <div class="tang-admin-table-wrap">
+            <table class="tang-admin-table">
+              <thead>
+                <tr>
+                  <th>评论内容</th>
+                  <th>评论对象</th>
+                  <th>评论人</th>
+                  <th>提交时间</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="tangCommentBody">
+                <tr><td colspan="6"><div class="tang-admin-loading">数据加载中…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tang-admin-pagination">
+            <div class="tang-pagination" id="tangCommentPager"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/tang_common.js"></script>
+  <script src="js/tang_admin_common.js"></script>
+  <script src="js/tang_admin_comments.js"></script>
+</body>
+</html>

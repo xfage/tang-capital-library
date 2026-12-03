@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!--
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆（模仿）后台管理——新增或编辑馆藏，支持 AI 生成简介与标签。">
+  <title>馆藏编辑 | 首都图书馆 · 管理后台</title>
+  <link rel="icon" href="../images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tang_main.css">
+  <link rel="stylesheet" href="../css/tang_icons.css">
+  <link rel="stylesheet" href="../css/tang_admin.css">
+</head>
+<body class="tang-admin-body">
+  <div class="tang-admin">
+    <aside id="tangAdminSide"></aside>
+    <div class="tang-admin-main">
+      <div id="tangAdminTop"></div>
+      <div class="tang-admin-content">
+        <div class="tang-admin-page-head">
+          <div>
+            <h1 class="tang-admin-title" id="tangFormTitle">新增馆藏</h1>
+            <p class="tang-admin-sub" id="tangFormSub">填写书目信息、馆藏位置与介绍内容，保存后自动返回馆藏列表</p>
+          </div>
+          <div class="tang-admin-head-actions">
+            <a class="tang-btn tang-btn-plain tang-btn-sm" href="books.html">
+              <i class="tang-icon tang-icon-arrow"></i>返回列表
+            </a>
+          </div>
+        </div>
+
+        <section class="tang-admin-card">
+          <form class="tang-admin-form" id="tangBookForm" novalidate>
+            <div class="tang-admin-form-grid">
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormTitleInput">书名<span class="tang-required">*</span></label>
+                <input class="tang-input" type="text" id="tangFormTitleInput" maxlength="120" placeholder="如：北京城记">
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormCategory">馆藏分类<span class="tang-required">*</span></label>
+                <select class="tang-select" id="tangFormCategory">
+                  <option value="">请选择馆藏分类</option>
+                </select>
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormAuthor">作者<span class="tang-required">*</span></label>
+                <input class="tang-input" type="text" id="tangFormAuthor" maxlength="120" placeholder="如：曹雪芹">
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormPublisher">出版社</label>
+                <input class="tang-input" type="text" id="tangFormPublisher" maxlength="120" placeholder="如：人民文学出版社">
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormIsbn">ISBN</label>
+                <input class="tang-input" type="text" id="tangFormIsbn" maxlength="32" placeholder="如：9787020002207">
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormLocation">馆藏位置<span class="tang-required">*</span></label>
+                <input class="tang-input" type="text" id="tangFormLocation" maxlength="120" placeholder="如：三层中文图书借阅区 B-03-11">
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormAvailable">借阅状态</label>
+                <select class="tang-select" id="tangFormAvailable">
+                  <option value="1">可借阅</option>
+                  <option value="0">已借完</option>
+                </select>
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field">
+                <label class="tang-label" for="tangFormStatus">发布状态</label>
+                <select class="tang-select" id="tangFormStatus">
+                  <option value="1">发布</option>
+                  <option value="0">草稿</option>
+                </select>
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field is-full">
+                <label class="tang-label" for="tangFormCover">封面图片路径</label>
+                <input class="tang-input" type="text" id="tangFormCover" placeholder="images/tang_cover_book1.svg">
+                <div class="tang-field-tip">使用 frontend/images 下已有素材，填写相对路径，例如 images/tang_cover_book1.svg</div>
+                <div class="tang-admin-preview">
+                  <img id="tangFormCoverPreview" src="../images/tang_cover_book1.svg" alt="封面预览">
+                </div>
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field is-full">
+                <div class="tang-admin-label-row">
+                  <label class="tang-label" for="tangFormSummary">内容简介</label>
+                  <button type="button" class="tang-admin-ai-btn" id="tangFormAiBtn">
+                    <i class="tang-icon tang-icon-spark"></i>AI 生成摘要与标签
+                  </button>
+                </div>
+                <textarea class="tang-textarea" id="tangFormSummary" rows="3" maxlength="300" placeholder="一句话介绍本书内容与看点，不超过 300 字"></textarea>
+                <div class="tang-admin-counter"><span id="tangFormSummaryCount">0</span>/300</div>
+                <div class="tang-admin-tags" id="tangFormTags"></div>
+                <div class="tang-field-error"></div>
+              </div>
+
+              <div class="tang-field is-full">
+                <label class="tang-label" for="tangFormContent">详细介绍<span class="tang-required">*</span></label>
+                <textarea class="tang-textarea" id="tangFormContent" rows="10" placeholder="介绍图书内容、版本信息、馆藏复本等，不少于 10 个字"></textarea>
+                <div class="tang-admin-counter"><span id="tangFormContentCount">0</span> 字（不少于 10 字）</div>
+                <div class="tang-field-error"></div>
+              </div>
+            </div>
+
+            <div class="tang-admin-form-actions">
+              <button type="submit" class="tang-btn tang-btn-primary" id="tangFormSubmit">保存馆藏</button>
+              <button type="button" class="tang-btn tang-btn-plain" id="tangFormCancel">取消</button>
+              <span class="tang-admin-form-tip">保存成功后自动返回馆藏列表</span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/tang_common.js"></script>
+  <script src="js/tang_admin_common.js"></script>
+  <script src="js/tang_admin_book_form.js"></script>
+</body>
+</html>
