@@ -40,9 +40,11 @@
 .
 ├── AGENTS.md                  # 项目开发规则
 ├── readme.md                  # 项目说明
-├── tangyibin_prompt.md        # 开发提示词记录（15 条）
+├── tangyibin_prompt.md        # 开发提示词记录（16 条）
+├── docs/reference/mimic/      # 官网首页参考截图与来源说明（还原对照）
 ├── frontend/                  # 前端静态页面（由 Express 托管）
 │   ├── index.html             # 首页：轮播、快捷服务、活动/馆藏推荐、数据统计、AI 入口
+│   ├── home_mimic.html        # 首页（模仿）：官网首页像素级静态还原对照页（导航最后一项）
 │   ├── activities.html        # 活动列表（分类 tab / 搜索 / 分页）
 │   ├── activity_detail.html   # 活动详情（URL 传参 / 收藏 / 评论 / Canvas 海报）
 │   ├── books.html             # 馆藏列表
@@ -55,6 +57,7 @@
 │   ├── css/tang_main.css      # 设计系统
 │   ├── css/tang_icons.css     # 本地 SVG 图标
 │   ├── css/tang_admin.css     # 后台样式
+│   ├── css/tang_mimic.css     # 首页（模仿）专用样式（作用域隔离）
 │   ├── js/                    # 公共脚本、页面脚本、Canvas 海报、粒子动画、ECharts
 │   ├── images/                # 本地 SVG 封面 / 轮播 / 标识
 │   └── admin/                 # 后台 9 页与后台脚本
@@ -147,4 +150,5 @@ node server.js
 ## 已知说明
 
 - 项目为课程模仿作业，文案与数据为演示用途；官网参考截图建议放于报告附录，不作为站点内容。
+- 导航最后一项「首页（模仿）」为**纯静态像素还原对照页**：完整复刻官网首页版式与素材，不接后端接口；页面右下角「← 返回本站」可回到本项目首页。参考截图与来源见 `docs/reference/mimic/source.md`。
 - 后台的“AI 生成摘要”依赖 `AI_API_KEY` 与网络；额度不足时接口返回可读错误提示，不影响其他功能。

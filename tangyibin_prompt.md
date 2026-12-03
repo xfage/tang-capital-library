@@ -272,3 +272,20 @@ bat文件打开网页
 **产出与修改**：重写 `backend/tang_interface.md`（40 个接口的请求参数与响应示例）与 `backend/tang_database.md`（7 张表说明 + 可重建 SQL）；更新 `readme.md`、`AGENTS.md`（表名/类名/变量 `tang_` 前缀，字段使用有意义英文）；提交前核对无密钥、无 `node_modules`。
 
 ---
+
+## 记录 16
+
+- **时间**：2026-12-03
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+需要一个页完全仿照原本的页面，我想仿照的是首页，不要替换现在的，放在tab栏里最后一个，
+名字是首页（模仿），你是想要截图还是该页的代码，或者两者都要你可以还原的更像。
+（随后提供 1920 宽整页截图 4 张、官网首页「另存为」的 1.html 与 1_files 资源目录）
+```
+
+**产出与修改**：新增 `frontend/home_mimic.html`、`css/tang_mimic.css`、`js/tang_mimic.js` 与 `images/mimic/`（43 个本地素材，约 2.3MB），完整还原官网页头/检索区/公告双栏/卡片轮播/电子书与期刊推荐/数字资源公告/数据库 logo/精彩活动/服务指南/页脚；在 `TANG_NAV_ITEMS` 末尾加入「首页（模仿）」，全站导航可见且不换行；参考截图归档到 `docs/reference/mimic/` 并附 `source.md`；控制台 0 错误、页面零外链。
+
+---
