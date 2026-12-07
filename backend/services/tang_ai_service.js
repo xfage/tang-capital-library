@@ -134,7 +134,9 @@ async function tangRequestChat(tangMessages, tangStream) {
       messages: tangMessages,
       stream: Boolean(tangStream),
       temperature: 0.6,
-      max_tokens: 800
+      max_tokens: 800,
+      // 关闭深度推理，避免首字延迟过长（馆内问答以资料检索为主）
+      enable_thinking: false
     }),
     signal: AbortSignal.timeout(60000)
   });
