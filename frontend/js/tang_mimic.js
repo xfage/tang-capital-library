@@ -229,6 +229,13 @@
 
   /* ---------------- 初始化 ---------------- */
 
+  /** 静态托管（GitHub Pages）没有后端，「返回本站」回到项目入口页 */
+  function tangMimicFixStaticBack() {
+    if (!/\.github\.io$/i.test(location.hostname)) return;
+    var tangBack = document.getElementById('tangMimicBack');
+    if (tangBack) tangBack.setAttribute('href', '../');
+  }
+
   function tangMimicInit() {
     tangMimicCreateCarousel({
       track: document.getElementById('tangMimicCardTrack'),
@@ -251,6 +258,7 @@
     tangMimicInitTabs();
     tangMimicInitSearch();
     tangMimicInitBackTop();
+    tangMimicFixStaticBack();
   }
 
   if (document.readyState === 'loading') {
