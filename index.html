@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首都图书馆（模仿）· 在线预览</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: #2a2118;
+      background:
+        linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 64px 64px,
+        linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 64px 64px,
+        linear-gradient(135deg, #b9d6ef 0%, #d8e8f7 45%, #cfe3f4 100%);
+    }
+    .card {
+      width: 100%;
+      max-width: 760px;
+      padding: 48px 52px 40px;
+      background: rgba(255, 252, 247, .96);
+      border: 1px solid rgba(140, 28, 19, .14);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(38, 66, 96, .18);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #8c1c13;
+      background: #f6e9dc;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #8c1c13;
+    }
+    .sub {
+      margin-top: 10px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      color: #6b5a48;
+    }
+    .rule {
+      width: 56px;
+      height: 4px;
+      margin: 26px 0;
+      background: #8c1c13;
+      border-radius: 2px;
+    }
+    p.desc {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #4b4036;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      font-size: 15px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: .2s ease;
+    }
+    .btn-primary {
+      color: #fff;
+      background: #8c1c13;
+      border: 1px solid #8c1c13;
+    }
+    .btn-primary:hover { background: #72150e; }
+    .btn-ghost {
+      color: #8c1c13;
+      background: transparent;
+      border: 1px solid rgba(140, 28, 19, .45);
+    }
+    .btn-ghost:hover { background: #f6e9dc; }
+    .note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(107, 90, 72, .3);
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: #857463;
+    }
+    .note strong { color: #8c1c13; }
+    @media (max-width: 560px) {
+      .card { padding: 34px 24px 28px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">课程作业 · 非官方站点</span>
+    <h1>首都图书馆（模仿）</h1>
+    <p class="sub">CAPITAL LIBRARY · 静态在线预览</p>
+    <div class="rule"></div>
+    <p class="desc">
+      本项目为《高级网页设计 I》三级项目，采用原生 HTML / CSS / JavaScript 与
+      Express + MySQL 实现。此处托管的是<strong>无需后端</strong>的「首页（模仿）」像素还原页，
+      完整功能（登录注册、后台管理、图表统计、AI 馆员）请在本机启动前后端后访问。
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="home_mimic.html">打开首页（模仿）</a>
+      <a class="btn btn-ghost" href="https://github.com/xfage/tang-capital-library" target="_blank" rel="noopener">查看 GitHub 源码</a>
+    </div>
+    <p class="note">
+      本地运行：进入 <strong>backend</strong> 目录执行 <strong>npm install</strong>，
+      配置 <strong>.env</strong> 后执行 <strong>node tools/tang_init_db.js</strong> 与
+      <strong>node server.js</strong>，访问 <strong>http://localhost:9303</strong>。<br>
+      学号 24001010303 · 唐翊斌 · 2026
+    </p>
+  </main>
+</body>
+</html>
