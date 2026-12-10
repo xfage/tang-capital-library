@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" preserveAspectRatio="none" role="img" aria-label="浅蓝渐变与白色建筑线稿背景">
+  <defs>
+    <linearGradient id="tangMimicSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#84beff"/>
+      <stop offset="0.55" stop-color="#8cc2ff"/>
+      <stop offset="1" stop-color="#b2d7ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="900" fill="url(#tangMimicSky)"/>
+
+  <!-- 左侧：弧形叠板建筑 -->
+  <g stroke="#ffffff" stroke-opacity="0.85" stroke-width="3" stroke-linejoin="round">
+    <path d="M-40 900 L-40 430 Q150 386 330 452 L330 900 Z" fill="#ffffff" fill-opacity="0.12"/>
+    <path d="M-40 512 Q150 468 330 534" fill="none"/>
+    <path d="M-40 594 Q150 550 330 616" fill="none"/>
+    <path d="M-40 676 Q150 632 330 698" fill="none"/>
+    <path d="M-40 758 Q150 714 330 780" fill="none"/>
+    <path d="M-40 840 Q150 796 330 862" fill="none"/>
+    <path d="M60 430 L60 900 M170 404 L170 900 M286 440 L286 900" fill="none" stroke-opacity="0.55"/>
+  </g>
+
+  <!-- 左侧后方高塔 -->
+  <g stroke="#ffffff" stroke-opacity="0.6" stroke-width="2.6" fill="#ffffff" fill-opacity="0.08">
+    <path d="M120 900 L120 300 L300 250 L300 900 Z"/>
+    <path d="M120 380 L300 330 M120 460 L300 410 M120 540 L300 490 M120 620 L300 570" fill="none" stroke-opacity="0.3"/>
+    <path d="M180 900 L180 288 M240 900 L240 268" fill="none" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- 右侧：玻璃塔楼 -->
+  <g stroke="#ffffff" stroke-opacity="0.85" stroke-width="3" stroke-linejoin="round">
+    <path d="M1330 900 L1330 300 L1700 198 L1700 900 Z" fill="#ffffff" fill-opacity="0.10"/>
+    <path d="M1330 330 L1700 228 M1330 420 L1700 318 M1330 510 L1700 408 M1330 600 L1700 498" fill="none" stroke-opacity="0.28"/>
+    <path d="M1400 900 L1400 284 M1470 900 L1470 265 M1540 900 L1540 246 M1610 900 L1610 227 M1680 900 L1680 208" fill="none" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- 右侧裙房 -->
+  <g stroke="#ffffff" stroke-opacity="0.85" stroke-width="3" stroke-linejoin="round">
+    <path d="M1260 900 L1260 640 L1780 596 L1780 900 Z" fill="#ffffff" fill-opacity="0.13"/>
+    <path d="M1260 704 L1780 660 M1260 768 L1780 724 M1260 832 L1780 788" fill="none" stroke-opacity="0.4"/>
+    <path d="M1380 900 L1380 630 M1500 900 L1500 614 M1620 900 L1620 598" fill="none" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- 最右侧玻璃斜面 -->
+  <g stroke="#ffffff" stroke-opacity="0.7" stroke-width="2.8">
+    <path d="M1780 900 L1780 560 L1920 520 L1920 900 Z" fill="#ffffff" fill-opacity="0.14"/>
+    <path d="M1780 620 L1920 580 M1780 690 L1920 650 M1780 760 L1920 720 M1780 830 L1920 790" fill="none" stroke-opacity="0.3"/>
+    <path d="M1850 900 L1850 545" fill="none" stroke-opacity="0.3"/>
+  </g>
+
+  <!-- 远处天际线 -->
+  <g stroke="#ffffff" stroke-opacity="0.4" stroke-width="2.4" fill="#ffffff" fill-opacity="0.05">
+    <path d="M400 900 L400 690 L520 690 L520 900 Z"/>
+    <path d="M560 900 L560 760 L650 760 L650 900 Z"/>
+    <path d="M1000 900 L1000 730 L1120 730 L1120 900 Z"/>
+    <path d="M400 760 L520 760 M560 820 L650 820 M1000 800 L1120 800" fill="none" stroke-opacity="0.25"/>
+    <path d="M0 900 L1920 900" fill="none"/>
+  </g>
+</svg>

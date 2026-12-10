@@ -1,0 +1,1147 @@
+/*
+姓名：【唐翊斌】 | 学号：【24001010303】 |
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+/* ============================================================
+   首都图书馆官网首页「像素级」模仿页样式
+   全部选择器均在 .tang-mimic 作用域内，类名使用 tang-mimic- / tang_mimic_ 前缀
+   数值取自官网 style.css（主色 #2a54be，页脚 #132654）
+   ============================================================ */
+
+.tang-mimic {
+  --tang-mimic-blue: #2a54be;
+  --tang-mimic-blue-dark: #23459d;
+  --tang-mimic-brown: #a52a2a;
+  --tang-mimic-text: #333333;
+  --tang-mimic-text-mid: #666666;
+  --tang-mimic-text-light: #999999;
+  --tang-mimic-line: #cecece;
+  --tang-mimic-footer-bg: #132654;
+  --tang-mimic-sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "SimSun", Arial, sans-serif;
+
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--tang-mimic-text);
+  font-family: var(--tang-mimic-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tang-mimic *,
+.tang-mimic *::before,
+.tang-mimic *::after {
+  box-sizing: border-box;
+}
+
+.tang-mimic a {
+  color: var(--tang-mimic-text);
+  text-decoration: none;
+}
+
+.tang-mimic img {
+  border: 0;
+  vertical-align: middle;
+}
+
+.tang-mimic h3,
+.tang-mimic h4,
+.tang-mimic p,
+.tang-mimic ul,
+.tang-mimic li {
+  margin: 0;
+  padding: 0;
+}
+
+.tang-mimic ul {
+  list-style: none;
+}
+
+.tang-mimic button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tang-mimic-container {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ---------------- 顶部时间条 ---------------- */
+.tang-mimic-strip {
+  height: 32px;
+  line-height: 32px;
+  background: var(--tang-mimic-blue);
+  color: #fff;
+  font-size: 12px;
+}
+
+.tang-mimic-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 100px;
+}
+
+.tang-mimic-strip a {
+  margin-left: 20px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.tang-mimic-strip a:hover {
+  color: #939fbe;
+}
+
+/* ---------------- 页头 ---------------- */
+.tang-mimic-header {
+  position: relative;
+  z-index: 60;
+  height: 80px;
+  background: #fff;
+  box-shadow: 0 1px 2px #999;
+}
+
+.tang-mimic-header-inner {
+  display: flex;
+  align-items: flex-start;
+  height: 80px;
+  padding: 0 100px;
+}
+
+.tang-mimic-logo {
+  flex: none;
+  padding-top: 11px;
+}
+
+.tang-mimic-logo img {
+  display: block;
+  width: 220px;
+  height: 57px;
+}
+
+.tang-mimic-nav {
+  display: flex;
+  align-items: flex-start;
+  margin-left: 30px;
+  height: 80px;
+}
+
+.tang-mimic-nav a {
+  display: block;
+  height: 80px;
+  padding: 20px 31px 0;
+  border-top: 5px solid #fff;
+  color: var(--tang-mimic-text-mid);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 30px;
+  white-space: nowrap;
+}
+
+.tang-mimic-nav a:hover,
+.tang-mimic-nav a.is-active {
+  color: var(--tang-mimic-blue);
+  border-top-color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-nav a.is-brown {
+  color: var(--tang-mimic-brown);
+}
+
+.tang-mimic-nav a.is-brown:hover {
+  color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-tools {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-top: 15px;
+  height: 50px;
+  border-left: 1px solid #e5e5e5;
+}
+
+.tang-mimic-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-right: 1px solid #e5e5e5;
+}
+
+.tang-mimic-tool img {
+  width: 20px;
+  height: 20px;
+}
+
+.tang-mimic-tool.is-ai img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.tang-mimic-tool:hover {
+  background: #f7f9ff;
+}
+
+/* ---------------- Hero 首屏 ---------------- */
+.tang-mimic-hero {
+  position: relative;
+  height: 900px;
+  overflow: hidden;
+  background: #7bb9ff url("../images/mimic/tang_mimic_hero_bg.svg") center top no-repeat;
+  background-size: cover;
+}
+
+.tang-mimic-hero-inner {
+  position: relative;
+  z-index: 5;
+  width: 880px;
+  margin: 0 auto;
+  padding-top: 252px;
+}
+
+/* 左侧竖排社交 / APP 侧栏 */
+.tang-mimic-side {
+  position: absolute;
+  left: calc(17.5% + 40px);
+  top: 128px;
+  z-index: 6;
+}
+
+.tang-mimic-side li {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 5px;
+}
+
+.tang-mimic-side li + li {
+  margin-top: 10px;
+}
+
+.tang-mimic-side a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+}
+
+.tang-mimic-side a:hover {
+  background: #fff;
+}
+
+.tang-mimic-side svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--tang-mimic-blue);
+}
+
+.tang-mimic-side li.is-about {
+  width: 50px;
+  height: 50px;
+  background: none;
+}
+
+.tang-mimic-side .tang-mimic-side-about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 4px 6px;
+  background: var(--tang-mimic-blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  border-radius: 5px;
+  overflow-wrap: break-word;
+}
+
+.tang-mimic-side .tang-mimic-side-about:hover {
+  background: var(--tang-mimic-blue-dark);
+  color: #fff;
+}
+
+/* 书目光盘 tab */
+.tang-mimic-catalog {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--tang-mimic-text);
+}
+
+.tang-mimic-catalog label {
+  position: relative;
+  padding-left: 24px;
+  margin-right: 7px;
+  cursor: pointer;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.tang-mimic-catalog input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tang-mimic-catalog label::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #c6c0bf;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.tang-mimic-catalog-text {
+  position: relative;
+}
+
+.tang-mimic-catalog input:checked + .tang-mimic-catalog-text::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tang-mimic-blue);
+}
+
+/* 搜索条 */
+.tang-mimic-searchwrap {
+  position: relative;
+}
+
+.tang-mimic-search {
+  display: flex;
+  align-items: stretch;
+  width: 880px;
+  height: 46px;
+  background: #fff;
+  border: 1px solid #cccccc;
+}
+
+.tang-mimic-search-select {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 120px;
+  border-right: 1px solid #cccccc;
+}
+
+.tang-mimic-search-select select {
+  width: 100%;
+  height: 44px;
+  padding: 0 10px 0 22px;
+  border: 0;
+  outline: none;
+  background: #fff;
+  color: var(--tang-mimic-text);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tang-mimic-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  outline: none;
+  color: var(--tang-mimic-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tang-mimic-search-input::placeholder {
+  color: #999;
+}
+
+.tang-mimic-search-btn {
+  flex: none;
+  width: 46px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+}
+
+.tang-mimic-search-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--tang-mimic-blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.tang-mimic-advanced {
+  position: absolute;
+  top: 50%;
+  left: 892px;
+  transform: translateY(-50%);
+  color: var(--tang-mimic-text-mid);
+  font-size: 14px;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.tang-mimic-advanced:hover {
+  color: var(--tang-mimic-blue);
+}
+
+/* 公告 / 首图资讯 */
+.tang-mimic-notices {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tang-mimic-panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #fff;
+}
+
+.tang-mimic-panel-head {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  border-bottom: 1px solid #fff;
+}
+
+.tang-mimic-panel-tab {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  background: transparent;
+  color: var(--tang-mimic-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tang-mimic-panel-tab.is-active {
+  background: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+.tang-mimic-panel-title {
+  padding: 0 20px;
+  color: var(--tang-mimic-text);
+  font-size: 14px;
+}
+
+.tang-mimic-panel-more {
+  margin-left: auto;
+  padding: 0 30px;
+  color: var(--tang-mimic-text);
+  font-size: 14px;
+}
+
+.tang-mimic-panel-more:hover {
+  color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-panel-body {
+  padding: 20px 30px;
+}
+
+.tang-mimic-pane {
+  display: none;
+}
+
+.tang-mimic-pane.is-active {
+  display: block;
+}
+
+.tang-mimic-pane a {
+  display: block;
+  overflow: hidden;
+  color: var(--tang-mimic-text);
+  font-size: 14px;
+  line-height: 30px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tang-mimic-pane a:hover {
+  color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-pane a + a {
+  margin-top: 7px;
+}
+
+/* 快捷入口卡片轮播 */
+.tang-mimic-cardwrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 61px;
+  z-index: 8;
+}
+
+.tang-mimic-cardviewport {
+  width: 1720px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.tang-mimic-cardtrack {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.55s ease;
+}
+
+.tang-mimic-card {
+  flex: none;
+  width: 328px;
+  overflow: hidden;
+}
+
+.tang-mimic-card img {
+  display: block;
+  width: 328px;
+  height: auto;
+}
+
+.tang-mimic-card:hover img {
+  opacity: 0.92;
+}
+
+.tang-mimic-card-arrow {
+  position: absolute;
+  top: 63px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tang-mimic-blue);
+  font-size: 26px;
+  line-height: 36px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.tang-mimic-card-arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--tang-mimic-blue);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tang-mimic-card-arrow:hover {
+  background: var(--tang-mimic-blue);
+}
+
+.tang-mimic-card-arrow:hover svg {
+  stroke: #fff;
+}
+
+.tang-mimic-card-arrow.is-prev {
+  left: 50px;
+}
+
+.tang-mimic-card-arrow.is-next {
+  right: 50px;
+}
+
+.tang-mimic-card-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 16px;
+  margin-top: 4px;
+}
+
+/* 首屏卡片轮播的圆点靠右，与官网一致 */
+.tang-mimic-hero .tang-mimic-card-dots {
+  justify-content: flex-end;
+  padding-right: 58px;
+}
+
+.tang-mimic-hero .tang-mimic-dot {
+  width: 9px;
+  height: 9px;
+}
+
+.tang-mimic-dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.tang-mimic-dot.is-active {
+  background: var(--tang-mimic-blue);
+}
+
+/* ---------------- 资源区 ---------------- */
+.tang-mimic-resources {
+  padding: 84px 0 0;
+  background: #fff;
+}
+
+.tang-mimic-res-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.tang-mimic-res-left {
+  flex: 0 0 750px;
+  min-width: 0;
+}
+
+.tang-mimic-res-title {
+  margin-bottom: 10px;
+  color: var(--tang-mimic-text-mid);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.tang-mimic-res-title.is-2nd {
+  margin-top: 40px;
+}
+
+.tang-mimic-media {
+  position: relative;
+}
+
+.tang-mimic-media-viewport {
+  overflow: hidden;
+}
+
+.tang-mimic-media-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.55s ease;
+}
+
+.tang-mimic-media-item {
+  flex: none;
+  width: 134px;
+}
+
+.tang-mimic-media-item img {
+  display: block;
+  width: 134px;
+  height: 179px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.tang-mimic-media-item:hover img {
+  box-shadow: 0 3px 10px rgba(42, 84, 190, 0.28);
+}
+
+.tang-mimic-media .tang-mimic-card-dots {
+  height: 22px;
+  margin-top: 10px;
+}
+
+.tang-mimic-media .tang-mimic-dot {
+  background: #d6d6d6;
+}
+
+.tang-mimic-media .tang-mimic-dot.is-active {
+  background: var(--tang-mimic-blue);
+}
+
+/* 栏目标题（数字资源公告 / 精彩活动） */
+.tang-mimic-coltitle {
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--tang-mimic-line);
+  margin-bottom: 10px;
+}
+
+.tang-mimic-coltitle h3 {
+  padding-bottom: 15px;
+  border-bottom: 5px solid var(--tang-mimic-blue);
+  margin-bottom: -1px;
+  color: var(--tang-mimic-text);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.tang-mimic-coltitle svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  fill: var(--tang-mimic-blue);
+  vertical-align: -2px;
+}
+
+.tang-mimic-coltitle-more {
+  margin-left: auto;
+  padding-bottom: 15px;
+  color: var(--tang-mimic-text);
+  font-size: 14px;
+}
+
+.tang-mimic-coltitle-more:hover {
+  color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-res-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.tang-mimic-newslist li {
+  height: 47px;
+  line-height: 47px;
+  border-bottom: 1px solid #f5f5f5;
+  color: var(--tang-mimic-blue);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tang-mimic-newslist span {
+  margin-right: 15px;
+  color: var(--tang-mimic-text-light);
+}
+
+.tang-mimic-newslist a {
+  color: var(--tang-mimic-text-mid);
+  font-size: 14px;
+}
+
+.tang-mimic-newslist a:hover {
+  color: var(--tang-mimic-blue);
+}
+
+/* 数据库 logo 条 */
+.tang-mimic-dbrow {
+  margin-top: 40px;
+  padding: 20px 0;
+  background: rgba(225, 225, 225, 0.2);
+}
+
+.tang-mimic-dbgrid {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.tang-mimic-dbgrid a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tang-mimic-dbgrid img {
+  max-width: 100%;
+  height: auto;
+  max-height: 82px;
+}
+
+/* ---------------- 精彩活动 ---------------- */
+.tang-mimic-events {
+  padding: 100px 0 0;
+  background: #fff;
+}
+
+.tang-mimic-event-grid {
+  display: flex;
+  gap: 30px;
+  padding-top: 20px;
+}
+
+.tang-mimic-event {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #c3c3c3;
+  border-top: 4px solid var(--tang-mimic-blue);
+}
+
+.tang-mimic-event-image {
+  display: block;
+  overflow: hidden;
+}
+
+.tang-mimic-event-image img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.tang-mimic-event h4 {
+  margin: 12px 0 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tang-mimic-event h4 a {
+  color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-event h4 a:hover {
+  color: var(--tang-mimic-blue-dark);
+}
+
+.tang-mimic-event-date {
+  display: block;
+  color: var(--tang-mimic-text-light);
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------------- 服务指南 ---------------- */
+.tang-mimic-guide {
+  padding: 100px 0 0;
+  background: #fff;
+}
+
+.tang-mimic-guide-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.tang-mimic-guide-list {
+  flex: 0 0 760px;
+  padding: 30px 50px 0;
+  border: 1px solid #ccc;
+}
+
+.tang-mimic-guide-title {
+  margin-bottom: 30px;
+  color: var(--tang-mimic-text);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
+}
+
+.tang-mimic-guide-items {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tang-mimic-guide-item {
+  width: 25%;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.tang-mimic-guide-item a {
+  display: block;
+  color: var(--tang-mimic-text);
+  font-size: 14px;
+}
+
+.tang-mimic-guide-item a:hover {
+  color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-guide-item img {
+  display: block;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+}
+
+.tang-mimic-guide-item span {
+  display: block;
+  margin: 15px 0 10px;
+  white-space: nowrap;
+}
+
+.tang-mimic-ask {
+  flex: 1;
+  min-width: 0;
+  padding-top: 10px;
+}
+
+.tang-mimic-ask h3 {
+  color: var(--tang-mimic-text);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.tang-mimic-ask p {
+  color: var(--tang-mimic-text-mid);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.tang-mimic-ask-btn {
+  display: inline-block;
+  margin: 16px 0 18px;
+  padding: 7px 26px;
+  border-radius: 3px;
+  background: var(--tang-mimic-blue);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.tang-mimic-ask-btn:hover {
+  background: var(--tang-mimic-blue-dark);
+  color: #fff;
+}
+
+.tang-mimic-ask-search {
+  display: flex;
+  align-items: stretch;
+  width: 310px;
+  height: 40px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.tang-mimic-ask-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  outline: none;
+  color: var(--tang-mimic-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.tang-mimic-ask-search input::placeholder {
+  color: #999;
+}
+
+.tang-mimic-ask-search button {
+  flex: none;
+  width: 40px;
+  border: 0;
+  background: transparent;
+}
+
+.tang-mimic-ask-search button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #666;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* ---------------- 页脚 ---------------- */
+.tang-mimic-footer {
+  margin-top: 100px;
+  padding: 20px 0;
+  background: var(--tang-mimic-footer-bg);
+  color: #fff;
+}
+
+.tang-mimic-footer-inner {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 85px;
+}
+
+.tang-mimic-footer-left {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+.tang-mimic-footer-badge {
+  flex: none;
+  margin-right: 20px;
+}
+
+.tang-mimic-footer-badge img {
+  display: block;
+  width: 56px;
+  height: 66px;
+}
+
+.tang-mimic-footer-copy {
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.tang-mimic-footer-copy span {
+  margin-right: 10px;
+}
+
+.tang-mimic-footer-copy a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.tang-mimic-footer-copy a:hover {
+  color: var(--tang-mimic-blue);
+}
+
+.tang-mimic-social {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.tang-mimic-social a {
+  display: block;
+  margin-left: 12px;
+}
+
+.tang-mimic-social img {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.tang-mimic-footer-note {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* ---------------- 浮动控件 ---------------- */
+.tang-mimic-back {
+  position: fixed;
+  right: 20px;
+  bottom: 26px;
+  z-index: 200;
+  padding: 8px 14px;
+  border: 1px solid rgba(42, 84, 190, 0.35);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--tang-mimic-blue);
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.tang-mimic-back:hover {
+  background: var(--tang-mimic-blue);
+  color: #fff;
+}
+
+.tang-mimic-top {
+  position: fixed;
+  right: 20px;
+  bottom: 74px;
+  z-index: 200;
+  padding: 8px 14px;
+  border: 1px solid rgba(42, 84, 190, 0.35);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--tang-mimic-blue);
+  font-family: inherit;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.tang-mimic-top.is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tang-mimic-top:hover {
+  background: var(--tang-mimic-blue);
+  color: #fff;
+}
+
+.tang-mimic-a11y {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 200;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 96px;
+  padding: 0;
+  background: var(--tang-mimic-blue);
+  color: #fff;
+  font-size: 12px;
+  line-height: 26px;
+  letter-spacing: 2px;
+  text-align: center;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  border-radius: 3px 0 0 3px;
+}
+
+.tang-mimic-a11y:hover {
+  background: var(--tang-mimic-blue-dark);
+  color: #fff;
+}
+
+/* ---------------- 视口适配（保持 1200 栅格观感） ---------------- */
+@media (max-width: 1819px) {
+  .tang-mimic-strip-inner,
+  .tang-mimic-header-inner {
+    padding: 0 40px;
+  }
+
+  .tang-mimic-nav {
+    margin-left: 24px;
+  }
+
+  .tang-mimic-nav a {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .tang-mimic-side {
+    left: 60px;
+  }
+
+  .tang-mimic-card-arrow.is-prev {
+    left: 12px;
+  }
+
+  .tang-mimic-card-arrow.is-next {
+    right: 12px;
+  }
+
+  .tang-mimic-footer-inner {
+    padding: 0 40px;
+  }
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：【唐翊斌】 | 学号：【24001010303】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="首都图书馆官网首页的静态模仿页（课程作业，非官方站点）。">
+  <title>首都图书馆 · 首页（模仿）</title>
+  <link rel="icon" href="images/tang_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tang_mimic.css">
+</head>
+<body class="tang-mimic">
+
+  <!-- 顶部时间条 -->
+  <div class="tang-mimic-strip">
+    <div class="tang-mimic-strip-inner">
+      <span>开馆时间：周二至周日 9:00-21:00，周一全天闭馆（节假日另行通知）</span>
+      <div>
+        <a href="javascript:void(0)">在线咨询</a>
+        <a href="javascript:void(0)">EN</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页头 -->
+  <header class="tang-mimic-header">
+    <div class="tang-mimic-header-inner">
+      <a class="tang-mimic-logo" href="home_mimic.html">
+        <img src="images/mimic/tang_mimic_logo.png" width="220" height="57" alt="首都图书馆">
+      </a>
+      <nav class="tang-mimic-nav">
+        <a class="is-active" href="home_mimic.html">首页</a>
+        <a href="javascript:void(0)">资源</a>
+        <a href="javascript:void(0)">资讯</a>
+        <a href="javascript:void(0)">咨询</a>
+        <a href="javascript:void(0)">活动</a>
+        <a href="javascript:void(0)">专题</a>
+        <a href="javascript:void(0)">指南</a>
+        <a href="javascript:void(0)">少儿</a>
+        <a class="is-brown" href="javascript:void(0)">北京城市图书馆</a>
+        <a class="is-brown" href="javascript:void(0)">终身学习</a>
+      </nav>
+      <div class="tang-mimic-tools">
+        <a class="tang-mimic-tool is-ai" href="javascript:void(0)" title="智能问答">
+          <img src="images/mimic/tang_mimic_icon_ai.png" width="24" height="24" alt="智能问答">
+        </a>
+        <a class="tang-mimic-tool" href="search.html" title="全站检索">
+          <img src="images/mimic/tang_mimic_icon_search.png" width="20" height="20" alt="全站检索">
+        </a>
+        <a class="tang-mimic-tool" href="profile.html" title="个人中心">
+          <img src="images/mimic/tang_mimic_icon_user.png" width="20" height="20" alt="个人中心">
+        </a>
+        <a class="tang-mimic-tool" href="javascript:void(0)" title="首图自助文印">
+          <img src="images/mimic/tang_mimic_icon_stprint.png" width="20" height="20" alt="首图自助文印">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="tang-mimic-hero">
+      <ul class="tang-mimic-side">
+        <li>
+          <a href="javascript:void(0)" title="手机版">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h8V4H8zm3 16h2v1h-2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="javascript:void(0)" title="微信">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3C5.4 3 2 5.9 2 9.4c0 2 1.1 3.8 2.9 5l-.7 2.1 2.4-1.2c.9.3 1.8.4 2.9.4h.5a5.5 5.5 0 0 1-.2-1.5c0-3.2 2.9-5.8 6.6-5.8h.6C16.2 5.3 13.2 3 9.5 3zM7 7.1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/><path d="M16.4 9.6c-3.4 0-6.1 2.2-6.1 5s2.7 5 6.1 5c.8 0 1.6-.1 2.3-.4l2 1-.6-1.8c1.4-1 2.4-2.5 2.4-3.8 0-2.8-2.7-5-6.1-5zm-2.1 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.2 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="javascript:void(0)" title="新浪微博">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 20c-4 0-7.2-2-7.2-4.6 0-1.4.9-2.9 2.4-4.2 2-1.7 4.3-2.5 5.2-1.8.4.3.4 1 .1 1.8 1.9-.4 3.5.1 3.9 1.1.3.8-.1 1.8-1 2.7-1.3 1.4-3.4 2.3-5.2 2.3-1.6 0-2.6-.7-2.9-1.6-.3-1 .3-2.1 1.5-3 .6-.4 1.2-.6 1.5-.5.3.2.2.6 0 1-.5.6-.9 1.4-.7 2 .2.5.9.7 1.6.6 1.6-.2 3.3-1.5 4-2.8.4-.8.4-1.6-.1-2-.9-.8-3-.5-4.9.6-.6.3-.7.3-.8.2-.1-.2 0-.6.3-1.1C10.6 8.9 13 8.2 14.6 8.7c2 .7 2.2 2.5 1.2 4.4-1 2-3.4 3.5-5.3 3.9.2.2.5.2.8.2 2.3 0 4.3-1 4.3-2 .1-.6-.6-1.1-1.6-1.4.2-.4.5-.8.8-1.1.4-.4 1-.5 1.5-.3 1.5.6 2 1.9 1.8 3-.3 2-2.8 3.6-5.9 3.6z"/><path d="M15.3 4.2c1-.3 2.1-.2 3 .4 1.2.8 1.7 2.3 1.5 3.7-.1.4-.4.7-.8.6-.4 0-.6-.4-.6-.7.1-1-.2-1.9-1-2.4-.5-.4-1.1-.5-1.7-.4-.4.1-.8-.2-.8-.6 0-.3.1-.5.4-.6z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="javascript:void(0)" title="抖音">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 2h2.3c.2 1.4.9 2.6 2 3.4.8.6 1.7.9 2.7 1v2.4a7.6 7.6 0 0 1-4.4-1.4v6.9a5.9 5.9 0 1 1-5.9-5.9c.3 0 .5 0 .8.1v2.4a3.5 3.5 0 1 0 2.5 3.4V2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="javascript:void(0)" title="快手">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7zm4.8 2.2a1 1 0 0 0-1 1v3.6a1 1 0 0 0 2 0V10a1 1 0 0 0-1-1zm5.6-1.6c-.6-1.2-2-1.9-3.3-1.6-.5.1-.8.6-.7 1.1.1.5.6.8 1.1.7.6-.1 1.2.2 1.5.7l2.4 4.2c.3.6.2 1.4-.3 1.8l-3.1 2.6a1 1 0 0 0-.1 1.4c.4.4 1 .4 1.4.1l3.1-2.6c1.5-1.2 1.8-3.2.9-4.8l-2.9-3.6z"/></svg>
+          </a>
+        </li>
+        <li class="is-about">
+          <a class="tang-mimic-side-about" href="about.html" title="关于我们">关于我们</a>
+        </li>
+      </ul>
+
+      <div class="tang-mimic-hero-inner">
+        <div class="tang-mimic-catalog">
+          <label><input type="radio" name="tangMimicCatalog" checked><span class="tang-mimic-catalog-text">全部书目</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">中文图书</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">报刊资料</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">视听资料</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">北京文献</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">外文图书</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">民国图书</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">古籍特藏</span></label>
+          <label><input type="radio" name="tangMimicCatalog"><span class="tang-mimic-catalog-text">少儿图书</span></label>
+        </div>
+
+        <div class="tang-mimic-searchwrap">
+          <form class="tang-mimic-search" id="tangMimicSearchForm">
+            <div class="tang-mimic-search-select">
+              <select name="field" aria-label="检索字段">
+                <option value="title" selected>题名</option>
+                <option value="any">任何字段</option>
+                <option value="author">作者</option>
+                <option value="subjects">主题</option>
+                <option value="publisher">出版社</option>
+                <option value="isbn">ISBN</option>
+                <option value="issn">ISSN</option>
+                <option value="description">摘要</option>
+                <option value="callnumbers">索书号</option>
+                <option value="classificationNumber">分类号</option>
+              </select>
+            </div>
+            <input class="tang-mimic-search-input" type="search" name="kw" placeholder="请输入搜索关键字" aria-label="请输入搜索关键字">
+            <button class="tang-mimic-search-btn" type="submit" aria-label="检索">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+            </button>
+          </form>
+          <a class="tang-mimic-advanced" href="javascript:void(0)">高级检索</a>
+        </div>
+
+        <div class="tang-mimic-notices">
+          <div class="tang-mimic-panel">
+            <div class="tang-mimic-panel-head">
+              <button type="button" class="tang-mimic-panel-tab is-active" data-tang-mimic-tab="tangMimicNotice">公告</button>
+              <button type="button" class="tang-mimic-panel-tab" data-tang-mimic-tab="tangMimicProcure">采购公示</button>
+              <a class="tang-mimic-panel-more" href="javascript:void(0)">更多</a>
+            </div>
+            <div class="tang-mimic-panel-body">
+              <div class="tang-mimic-pane is-active" id="tangMimicNotice">
+                <a href="javascript:void(0)">首都图书馆关于微信小程序系统升级维护的通知</a>
+                <a href="javascript:void(0)">首都图书馆关于北京城市图书馆潞云筑部分区域临时关闭的通知</a>
+                <a href="javascript:void(0)">首都图书馆关于华威桥馆室外自助图书馆2号机 恢复运行的通知</a>
+              </div>
+              <div class="tang-mimic-pane" id="tangMimicProcure">
+                <a href="javascript:void(0)">北京城市图书馆运维保障经费公开招标公告</a>
+                <a href="javascript:void(0)">首都图书馆（华威桥）B座中心机房UPS电池更换项目 成交结果公告</a>
+                <a href="javascript:void(0)">首都图书馆（华威桥址）消防维保项目成交公告</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tang-mimic-panel">
+            <div class="tang-mimic-panel-head">
+              <span class="tang-mimic-panel-title">首图资讯</span>
+              <a class="tang-mimic-panel-more" href="javascript:void(0)">更多</a>
+            </div>
+            <div class="tang-mimic-panel-body">
+              <div class="tang-mimic-pane is-active">
+                <a href="javascript:void(0)">首都图书馆“书润边疆”项目获第八届全国青年志愿服务项目大赛金奖</a>
+                <a href="javascript:void(0)">终身阅读，让翻书声成为城市的心跳-2026“阅读北京”年度盛典圆满举办</a>
+                <a href="javascript:void(0)">推进智慧化转型 共促高质量发展 ——2026年北京市智慧图书馆体系建设与管理研修班 成功举办</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tang-mimic-cardwrap">
+        <div class="tang-mimic-cardviewport">
+          <div class="tang-mimic-cardtrack" id="tangMimicCardTrack">
+            <a class="tang-mimic-card" href="javascript:void(0)"><img src="images/mimic/tang_mimic_card_shengyou.png" width="328" height="167" alt="声游北京"></a>
+            <a class="tang-mimic-card" href="javascript:void(0)"><img src="images/mimic/tang_mimic_card_axis.jpg" width="328" height="167" alt="魅力中轴线"></a>
+            <a class="tang-mimic-card" href="javascript:void(0)"><img src="images/mimic/tang_mimic_card_kuben.png" width="328" height="167" alt="库本文献预约"></a>
+            <a class="tang-mimic-card" href="javascript:void(0)"><img src="images/mimic/tang_mimic_card_readcity.jpg" width="328" height="167" alt="阅读之城"></a>
+            <a class="tang-mimic-card" href="javascript:void(0)"><img src="images/mimic/tang_mimic_card_readbj.jpg" width="328" height="167" alt="阅读北京"></a>
+          </div>
+        </div>
+        <button type="button" class="tang-mimic-card-arrow is-prev" id="tangMimicCardPrev" aria-label="上一张">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>
+        </button>
+        <button type="button" class="tang-mimic-card-arrow is-next" id="tangMimicCardNext" aria-label="下一张">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>
+        </button>
+        <div class="tang-mimic-card-dots" id="tangMimicCardDots"></div>
+      </div>
+    </section>
+
+    <!-- 资源区 -->
+    <section class="tang-mimic-resources">
+      <div class="tang-mimic-container">
+        <div class="tang-mimic-res-grid">
+          <div class="tang-mimic-res-left">
+            <h3 class="tang-mimic-res-title">电子书推荐</h3>
+            <div class="tang-mimic-media" data-tang-mimic-media>
+              <div class="tang-mimic-media-viewport">
+                <div class="tang-mimic-media-track">
+                  <a class="tang-mimic-media-item" href="books.html" title="世界上下五千年故事大全集"><img src="images/mimic/tang_mimic_book_1.jpg" width="134" height="179" alt="世界上下五千年故事大全集"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="365天不抱怨的智慧"><img src="images/mimic/tang_mimic_book_2.jpg" width="134" height="179" alt="365天不抱怨的智慧"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="孩子，我们一起成长"><img src="images/mimic/tang_mimic_book_3.jpg" width="134" height="179" alt="孩子，我们一起成长"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="心态改变一生全集"><img src="images/mimic/tang_mimic_book_4.jpg" width="134" height="179" alt="心态改变一生全集"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="小英雄雨来"><img src="images/mimic/tang_mimic_book_5.jpg" width="134" height="179" alt="小英雄雨来"></a>
+                </div>
+              </div>
+              <div class="tang-mimic-card-dots"></div>
+            </div>
+
+            <h3 class="tang-mimic-res-title is-2nd">电子期刊推荐</h3>
+            <div class="tang-mimic-media" data-tang-mimic-media>
+              <div class="tang-mimic-media-viewport">
+                <div class="tang-mimic-media-track">
+                  <a class="tang-mimic-media-item" href="books.html" title="小说月报（2026年第13期）"><img src="images/mimic/tang_mimic_journal_1.jpg" width="134" height="179" alt="小说月报（2026年第13期）"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="祝您健康（2026年第11期）"><img src="images/mimic/tang_mimic_journal_2.jpg" width="134" height="179" alt="祝您健康（2026年第11期）"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="中国新闻周刊（2026年29期）"><img src="images/mimic/tang_mimic_journal_3.jpg" width="134" height="179" alt="中国新闻周刊（2026年29期）"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="视野（2026年21期）"><img src="images/mimic/tang_mimic_journal_4.jpg" width="134" height="179" alt="视野（2026年21期）"></a>
+                  <a class="tang-mimic-media-item" href="books.html" title="党建（2026年11期）"><img src="images/mimic/tang_mimic_journal_5.jpg" width="134" height="179" alt="党建（2026年11期）"></a>
+                </div>
+              </div>
+              <div class="tang-mimic-card-dots"></div>
+            </div>
+          </div>
+
+          <aside class="tang-mimic-res-right">
+            <div class="tang-mimic-coltitle">
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6V2zm7 1.5V7h3.5L13 3.5zM8 11h8v1.6H8V11zm0 3.4h8V16H8v-1.6z"/></svg>数字资源公告</h3>
+              <a class="tang-mimic-coltitle-more" href="javascript:void(0)">更多</a>
+            </div>
+            <ul class="tang-mimic-newslist">
+              <li><span>11.26</span><a href="javascript:void(0)" title="岁时有知·生活有节”二十四节气主题数字资源专区上线！">岁时有知·生活有节”二十四节气主题数字资源专区上线！</a></li>
+              <li><span>11.26</span><a href="javascript:void(0)" title="知识产权 | 视频推荐：地理标志商标审查">知识产权 | 视频推荐：地理标志商标审查</a></li>
+              <li><span>11.26</span><a href="javascript:void(0)" title="艺术鉴赏 | 四时有序：二十四节气诗画展">艺术鉴赏 | 四时有序：二十四节气诗画展</a></li>
+              <li><span>11.26</span><a href="javascript:void(0)" title="数海课堂 | 邀你一起快乐DIY，解锁二十四节气的冬日密码">数海课堂 | 邀你一起快乐DIY，解锁二十四节气的冬日密码</a></li>
+              <li><span>11.26</span><a href="javascript:void(0)" title="岁时有知 · 生活有节 | 申遗十周年，赴一场跨越四季的数字之约">岁时有知 · 生活有节 | 申遗十周年，赴一场跨越四季的数字之约</a></li>
+              <li><span>11.19</span><a href="javascript:void(0)" title="报刊推荐｜民国文人 “后会友期”">报刊推荐｜民国文人 “后会友期”</a></li>
+              <li><span>11.19</span><a href="javascript:void(0)" title="图书推荐｜后会有期：友谊有很多模样">图书推荐｜后会有期：友谊有很多模样</a></li>
+              <li><span>11.19</span><a href="javascript:void(0)" title="艺术鉴赏｜南来北往：京杭大运河文化艺术展">艺术鉴赏｜南来北往：京杭大运河文化艺术展</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <div class="tang-mimic-dbrow">
+        <div class="tang-mimic-container">
+          <div class="tang-mimic-dbgrid">
+            <a href="javascript:void(0)" title="无障碍影音数据库"><img src="images/mimic/tang_mimic_db_1.jpg" alt="无障碍影音数据库"></a>
+            <a href="javascript:void(0)" title="懒人听书"><img src="images/mimic/tang_mimic_db_2.png" alt="懒人听书"></a>
+            <a href="javascript:void(0)" title="中国百科网-《中国大百科全书》第三版网络版"><img src="images/mimic/tang_mimic_db_3.png" alt="中国百科网"></a>
+            <a href="javascript:void(0)" title="优质图书资源全民阅读服务平台"><img src="images/mimic/tang_mimic_db_4.png" alt="优质图书资源全民阅读服务平台"></a>
+            <a href="javascript:void(0)" title="全球经济金融数据库平台"><img src="images/mimic/tang_mimic_db_5.jpg" alt="全球经济金融数据库平台"></a>
+            <a href="javascript:void(0)" title="EPS数据平台"><img src="images/mimic/tang_mimic_db_6.png" alt="EPS数据平台"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精彩活动 -->
+    <section class="tang-mimic-events">
+      <div class="tang-mimic-container">
+        <div class="tang-mimic-coltitle">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v10H5V10h14z"/></svg>精彩活动</h3>
+          <a class="tang-mimic-coltitle-more" href="activities.html">更多</a>
+        </div>
+        <div class="tang-mimic-event-grid">
+          <article class="tang-mimic-event">
+            <a class="tang-mimic-event-image" href="activities.html" title="园美京师——清代皇家园林与北京城市格局的延展">
+              <img src="images/mimic/tang_mimic_event_1.jpg" alt="园美京师——清代皇家园林与北京城市格局的延展">
+            </a>
+            <h4><a href="activities.html" title="园美京师——清代皇家园林与北京城市格局的延展">园美京师——清代皇家园林与北京城市格局的延展</a></h4>
+            <span class="tang-mimic-event-date">2026年12月5日(周六)10:00 ~ 12:00</span>
+          </article>
+          <article class="tang-mimic-event">
+            <a class="tang-mimic-event-image" href="activities.html" title="何以长城：长城非遗的历史底蕴与新时代意义">
+              <img src="images/mimic/tang_mimic_event_2.png" alt="何以长城：长城非遗的历史底蕴与新时代意义">
+            </a>
+            <h4><a href="activities.html" title="何以长城：长城非遗的历史底蕴与新时代意义">何以长城：长城非遗的历史底蕴与新时代意义</a></h4>
+            <span class="tang-mimic-event-date">2026年12月5日(周六)14:00 ~ 15:30</span>
+          </article>
+          <article class="tang-mimic-event">
+            <a class="tang-mimic-event-image" href="activities.html" title="苏轼与欧阳修：《醉翁操》">
+              <img src="images/mimic/tang_mimic_event_3.jpg" alt="苏轼与欧阳修：《醉翁操》">
+            </a>
+            <h4><a href="activities.html" title="苏轼与欧阳修：《醉翁操》">苏轼与欧阳修：《醉翁操》</a></h4>
+            <span class="tang-mimic-event-date">2026年12月5日(周六)14:00 ~ 15:30</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务指南 -->
+    <section class="tang-mimic-guide">
+      <div class="tang-mimic-container">
+        <div class="tang-mimic-guide-grid">
+          <div class="tang-mimic-guide-list">
+            <h3 class="tang-mimic-guide-title">服务指南</h3>
+            <div class="tang-mimic-guide-items">
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_1.png" width="70" height="70" alt="入馆须知"><span>入馆须知</span></a>
+              </div>
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_2.png" width="70" height="70" alt="服务承诺"><span>服务承诺</span></a>
+              </div>
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_3.png" width="70" height="70" alt="办证指南"><span>办证指南</span></a>
+              </div>
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_4.png" width="70" height="70" alt="开放时间"><span>开放时间</span></a>
+              </div>
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_5.png" width="70" height="70" alt="借阅指南"><span>借阅指南</span></a>
+              </div>
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_6.png" width="70" height="70" alt="参考咨询"><span>参考咨询</span></a>
+              </div>
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_7.png" width="70" height="70" alt="阅览空间指南"><span>阅览空间指南</span></a>
+              </div>
+              <div class="tang-mimic-guide-item">
+                <a href="about.html"><img src="images/mimic/tang_mimic_guide_8.png" width="70" height="70" alt="常见问题"><span>常见问题</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tang-mimic-ask">
+            <h3>智能问答时间：</h3>
+            <p>周一至周五 9:00-11:30 13:00-16:30</p>
+            <a class="tang-mimic-ask-btn" href="javascript:void(0)">在线咨询</a>
+            <form class="tang-mimic-ask-search" id="tangMimicFaqForm">
+              <input type="search" name="keywords" placeholder="常见问题查询" aria-label="常见问题查询">
+              <button type="submit" aria-label="查询常见问题">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="tang-mimic-footer">
+    <div class="tang-mimic-footer-inner">
+      <div class="tang-mimic-footer-left">
+        <a class="tang-mimic-footer-badge" href="javascript:void(0)" title="党政机关网站标识">
+          <img src="images/mimic/tang_mimic_conac.png" width="56" height="66" alt="党政机关网站标识">
+        </a>
+        <div class="tang-mimic-footer-copy">
+          <span>咨询电话：010-67358114-2102（华威桥馆），010-81907111（北京城市图书馆），13311402028（大兴机场分馆）</span><br>
+          <span>监督电话：010-67358114-2103</span><span>监督邮箱：jd@clcn.net.cn</span><br>
+          <span>版权所有：首都图书馆</span>
+          <span><a href="javascript:void(0)">京 ICP 备 09067229号-3</a></span>
+          <span><a href="javascript:void(0)">京公网安备 110105000296</a></span>
+        </div>
+      </div>
+      <div class="tang-mimic-social">
+        <a href="javascript:void(0)" title="微信"><img src="images/mimic/tang_mimic_social_wechat.png" width="40" height="40" alt="微信"></a>
+        <a href="javascript:void(0)" title="新浪博客"><img src="images/mimic/tang_mimic_social_sina.png" width="40" height="40" alt="新浪博客"></a>
+        <a href="javascript:void(0)" title="手机版"><img src="images/mimic/tang_mimic_social_mobile.png" width="40" height="40" alt="手机版"></a>
+        <a href="javascript:void(0)" title="新浪微博"><img src="images/mimic/tang_mimic_social_weibo.png" width="40" height="40" alt="新浪微博"></a>
+        <a href="javascript:void(0)" title="豆瓣"><img src="images/mimic/tang_mimic_social_douban.png" width="40" height="40" alt="豆瓣"></a>
+      </div>
+    </div>
+    <p class="tang-mimic-footer-note">本页为课程作业的静态模仿页，非官方站点</p>
+  </footer>
+
+  <!-- 浮动控件 -->
+  <a class="tang-mimic-a11y" href="javascript:void(0)">无障碍浏览</a>
+  <button type="button" class="tang-mimic-top" id="tangMimicTop">↑ 返回顶部</button>
+  <a class="tang-mimic-back" href="index.html" id="tangMimicBack">← 返回本站</a>
+
+  <script src="js/tang_mimic.js"></script>
+<script>
+/* 静态预览：拦截不存在的站内页面，避免 GitHub Pages 404 */
+document.addEventListener('click', function (event) {
+  var link = event.target.closest('a');
+  if (!link) return;
+  var href = link.getAttribute('href') || '';
+  if (/\.html(\?|$)/.test(href) && href.indexOf('home_mimic.html') === -1 && href.indexOf('index.html') === -1) {
+    event.preventDefault();
+    alert('当前为静态预览版，仅「首页（模仿）」可浏览；完整功能请在本机启动项目后访问 http://localhost:9303');
+  }
+}, true);
+</script>
+</body>
+</html>
