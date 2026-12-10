@@ -64,6 +64,47 @@
   const tangActivityBox = document.getElementById('tangHomeActivities');
   const tangBookBox = document.getElementById('tangHomeBooks');
 
+  // 静态托管（如 GitHub Pages）没有后端接口，用内置示例数据保证首页完整展示
+  const tangIsStaticHost = /\.github\.io$/i.test(location.hostname) || location.protocol === 'file:';
+  const tangDemoActivities = [
+    {
+      id: 1, category_name: '讲座', title: '京韵书香：北京中轴线的历史文脉',
+      cover: 'images/tang_cover_lecture.svg',
+      summary: '从永定门到钟鼓楼，一条中轴线串起北京城七百年的营造智慧。本期讲座结合馆藏舆图与老照片，讲述中轴线背后的城市故事。',
+      start_time: '2026-12-05 14:00:00', location: '首图报告厅（一层东侧）'
+    },
+    {
+      id: 2, category_name: '展览', title: '数字阅读体验展：从竹简到电子书',
+      cover: 'images/tang_cover_exhibition.svg',
+      summary: '一次跨越两千年的阅读媒介之旅。展览以实物、互动屏与馆藏文献相结合，呈现书写与阅读方式的演变。',
+      start_time: '2026-12-06 09:00:00', location: '一层展览厅'
+    },
+    {
+      id: 3, category_name: '少儿', title: '少儿绘本剧场《小种子旅行记》',
+      cover: 'images/tang_cover_kids.svg',
+      summary: '用绘本、音乐与手偶讲述一颗小种子的四季旅程，适合 4—8 岁儿童与家长共同参与。',
+      start_time: '2026-12-07 10:00:00', location: '少儿阅览区故事屋'
+    }
+  ];
+  const tangDemoBooks = [
+    {
+      id: 1, title: '北京城记', author: '王军', cover: 'images/tang_cover_book1.svg',
+      available: 1, views: 421
+    },
+    {
+      id: 2, title: '红楼梦', author: '曹雪芹', cover: 'images/tang_cover_book2.svg',
+      available: 1, views: 962
+    },
+    {
+      id: 3, title: '平凡的世界', author: '路遥', cover: 'images/tang_cover_book3.svg',
+      available: 1, views: 738
+    },
+    {
+      id: 4, title: '万物简史', author: '比尔·布莱森', cover: 'images/tang_cover_book4.svg',
+      available: 1, views: 356
+    }
+  ];
+
   function tangActivityCard(tangItem) {
     return `
       <a class="tang-card" href="activity_detail.html?id=${tangItem.id}">
@@ -109,6 +150,14 @@
       tangBookBox.innerHTML = tangBooks.list.map(tangBookCard).join('');
       Tang.reveal();
     } catch (tangErr) {
+      if (tangIsStaticHost) {
+        // 静态预览：接口不可用时展示内置示例数据，不弹错误提示
+        tangActivityBox.innerHTML = tangDemoActivities.map(tangActivityCard).join('');
+        tangBookBox.innerHTML = tangDemoBooks.map(tangBookCard).join('');
+        Tang.reveal();
+        console.warn('[tang] 静态预览模式：后端接口不可用，已改用内置示例数据');
+        return;
+      }
       tangActivityBox.innerHTML = `<div class="tang-empty" style="grid-column:1/-1"><i class="tang-icon tang-icon-calendar"></i><p>${Tang.escapeHtml(tangErr.message)}</p></div>`;
       tangBookBox.innerHTML = '';
       Tang.toast(tangErr.message, 'error');
