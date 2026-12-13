@@ -3,7 +3,7 @@
 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
 -->
 
-# 开发提示词记录（tangyibin_prompt.md）
+# 开发提示词记录（24001010303-tangyibin-prompt.md）
 
 > 记录格式：时间 | 提示词全文 | 大模型名称（一律追加，不覆盖历史记录）
 
@@ -43,12 +43,12 @@
   时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}
 
 ## 记录文件（一律追加写入，禁止覆盖已有内容）
-- tangyibin_prompt.md（项目根目录）：每次向 AI 发出开发指令后，
+- 24001010303-tangyibin-prompt.md（项目根目录）：每次向 AI 发出开发指令后，
   追加记录：时间 | 提示词全文 | 大模型名称
-- backend/tang_interface.md：每次创建或修改接口后，追加：
+- 24001010303-tangyibin-interface.md（项目根目录）：每次创建或修改接口后，追加：
   接口路径 | HTTP 方法 | 请求参数（含示例）|
   响应格式（含 JSON 示例）| 修改时间
-- backend/tang_database.md：每次建表、改表或插入数据后，
+- 24001010303-tangyibin-database.md（项目根目录）：每次建表、改表或插入数据后，
   按执行顺序追加对应 SQL 语句（含测试数据的 INSERT），
   要求仅凭此文件即可在新机器上完整重建数据库
 - 统一 JSON 响应格式：{ "code": 0, "msg": "提示信息", "data": {...} }，
@@ -380,3 +380,17 @@ https://xfage.github.io/tang-capital-library/frontend/index.html 把网址放进
 ```
 
 **产出与修改**：重新截取首页、活动列表、活动详情、个人中心、登录页、后台仪表盘 6 张实现图（含新实景横幅、真实活动/馆藏图片与 iconfont 图标），重新渲染 `git_log.png`（含最新 15 条提交）；替换报告 2.1.1–2.2.6 中对应 7 张图片并保持原图片宽度，同步中文名副本并重新导出 `docs/report_preview.pdf`（仍 17 页）。
+
+
+## 记录 23
+
+- **时间**：2026-12-13
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+做第三项改名为：24001010303-tangyibin-（后续）
+```
+
+**产出与修改**：按「学号-姓名-」规范重命名并整理提交文档：`24001010303-tangyibin-prompt.md`、`24001010303-tangyibin-interface.md`、`24001010303-tangyibin-database.md` 移至项目根目录，新增数据库导出 `24001010303-tangyibin.sql` 与报告副本 `24001010303-tangyibin.docx/.pdf`；同步更新 README、AGENTS.md 中的文件引用，重新生成目录结构截图与提示词记录截图，并替换报告中对应图片与说明文字。

@@ -40,11 +40,11 @@
 
 | 文件 | 记录时机 | 记录内容 |
 | --- | --- | --- |
-| `tangyibin_prompt.md`（项目根目录） | 每次向 AI 发出开发指令后 | 时间 \| 提示词全文 \| 大模型名称 |
-| `backend/tang_interface.md` | 每次创建或修改接口后 | 接口路径 \| HTTP 方法 \| 请求参数（含示例）\| 响应格式（含 JSON 示例）\| 修改时间 |
-| `backend/tang_database.md` | 每次建表、改表或插入数据后 | 按执行顺序追加对应 SQL 语句（含测试数据的 INSERT） |
+| `24001010303-tangyibin-prompt.md`（项目根目录） | 每次向 AI 发出开发指令后 | 时间 \| 提示词全文 \| 大模型名称 |
+| `24001010303-tangyibin-interface.md`（项目根目录） | 每次创建或修改接口后 | 接口路径 \| HTTP 方法 \| 请求参数（含示例）\| 响应格式（含 JSON 示例）\| 修改时间 |
+| `24001010303-tangyibin-database.md`（项目根目录） | 每次建表、改表或插入数据后 | 按执行顺序追加对应 SQL 语句（含测试数据的 INSERT） |
 
-- `backend/tang_database.md` 要求仅凭此文件即可在新机器上完整重建数据库
+- `24001010303-tangyibin-database.md` 要求仅凭此文件即可在新机器上完整重建数据库
 
 ## 统一 JSON 响应格式
 

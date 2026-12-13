@@ -3,7 +3,7 @@
 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
 -->
 
-# 数据库文档（tang_database.md）
+# 数据库文档（24001010303-tangyibin-database.md）
 
 > 说明：本文件按执行顺序记录建库、建表与测试数据，仅凭本文件即可在新机器上完整重建数据库。
 > 连接凭据存放在 `backend/.env`（`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`），不在文档中记录。

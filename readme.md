@@ -40,7 +40,10 @@
 .
 ├── AGENTS.md                  # 项目开发规则
 ├── readme.md                  # 项目说明
-├── tangyibin_prompt.md        # 开发提示词记录（17 条）
+├── 24001010303-tangyibin-prompt.md      # 开发提示词记录（22 条）
+├── 24001010303-tangyibin-interface.md   # 接口文档（40 个接口，含请求与响应示例）
+├── 24001010303-tangyibin-database.md    # 数据库文档（可据此重建）
+├── 24001010303-tangyibin.sql            # 数据库导出（建库建表与测试数据）
 ├── docs/reference/mimic/      # 官网首页参考截图与来源说明（还原对照）
 ├── frontend/                  # 前端静态页面（由 Express 托管）
 │   ├── index.html             # 首页：轮播、快捷服务、活动/馆藏推荐、数据统计、AI 入口
@@ -55,11 +58,12 @@
 │   ├── profile.html           # 个人中心（资料 / 收藏）
 │   ├── about.html             # 服务指南
 │   ├── css/tang_main.css      # 设计系统
-│   ├── css/tang_icons.css     # 本地 SVG 图标
+│   ├── css/tang_icons.css     # 本地 iconfont 图标
 │   ├── css/tang_admin.css     # 后台样式
 │   ├── css/tang_mimic.css     # 首页（模仿）专用样式（作用域隔离）
 │   ├── js/                    # 公共脚本、页面脚本、Canvas 海报、粒子动画、ECharts
-│   ├── images/                # 本地 SVG 封面 / 轮播 / 标识
+│   ├── images/                # 本地图片：轮播 banner、活动配图、图书封面、模仿页素材
+│   ├── fonts/                 # 本地 iconfont 字体（tang_iconfont.woff2/woff/ttf）
 │   └── admin/                 # 后台 9 页与后台脚本
 └── backend/                   # 后端
     ├── server.js              # 启动入口（端口 9303）
@@ -70,10 +74,8 @@
     ├── controllers/           # 认证 / 内容 / 用户 / 后台 / AI 控制器
     ├── services/tang_ai_service.js # 大模型代理、RAG 检索、摘要
     ├── routes/                # 前台与后台路由
-    ├── sql/tang_init.sql      # 建库建表与测试数据
+    ├── sql/tang_init.sql      # 建库建表与测试数据（与根目录导出 SQL 一致）
     ├── tools/tang_init_db.js  # 一键初始化数据库
-    ├── tang_interface.md      # 接口文档（40 个接口）
-    ├── tang_database.md       # 数据库文档（可重建）
     ├── .env.example           # 环境变量示例（不含真实密钥）
     └── .env                   # 本地密钥与数据库凭据（已忽略，不提交）
 ```
@@ -130,11 +132,11 @@ node server.js
 ## 数据库重建
 
 - 推荐：`node backend/tools/tang_init_db.js`（读取 `backend/sql/tang_init.sql` 自动执行）
-- 手动：按 `backend/tang_database.md` 中的 SQL 顺序在 MySQL 客户端执行，即可完整重建
+- 手动：按 `24001010303-tangyibin-database.md` 中的 SQL 顺序在 MySQL 客户端执行，即可完整重建；也可直接导入 `24001010303-tangyibin.sql`
 
 ## 接口与约定
 
-- 接口文档：`backend/tang_interface.md`（40 个接口，含请求参数与响应示例）
+- 接口文档：`24001010303-tangyibin-interface.md`（40 个接口，含请求参数与响应示例）
 - 统一响应：`{ "code": 0, "msg": "ok", "data": ... }`，`code = 0` 成功；400 / 401 / 403 / 404 / 500 语义化错误
 - 命名：数据库表名、CSS 类名、JS 变量与函数以 `tang_` 开头；字段使用有意义英文小写下划线
 - 安全：密码 bcrypt 加密；API Key 仅存 `backend/.env`，前端与仓库不出现；`.env`、`node_modules/` 已被 `.gitignore` 排除
