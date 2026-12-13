@@ -510,6 +510,16 @@ button {
   object-fit: cover;
 }
 
+/* 实景横幅左侧加一层暗色渐变，保证白色标题与说明文字清晰可读 */
+.tang-carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(28, 14, 8, 0.66) 0%, rgba(28, 14, 8, 0.3) 44%, rgba(28, 14, 8, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .tang-hero-canvas {
   position: absolute;
   inset: 0;

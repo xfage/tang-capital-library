@@ -352,3 +352,17 @@ https://xfage.github.io/tang-capital-library/frontend/index.html 把网址放进
 ```
 
 **产出与修改**：从公开图片搜索与图书电商检索与书名、活动主题对应的图片，人工比对后裁切为 300×400（书封 3:4）与 800×500（活动 16:10），保存到 `frontend/images/books/`（12 张）与 `frontend/images/activities/`（10 张）；同步更新 `backend/sql/tang_init.sql`、本机数据库的 `tang_activity.cover` 与 `tang_book.cover`、首页静态兜底数据 `tang_home.js`；`.tang-book-card-cover img` 改为 `object-fit: contain` + 白底，避免竖版书封被裁掉书名。
+
+
+## 记录 21
+
+- **时间**：2026-12-13
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+将首页这三张图片也在网上找到对应的图片下载使用
+```
+
+**产出与修改**：首页轮播三张横幅由自绘 SVG 换成网上下载的实景图（故宫与北京中轴线全景、线装古籍书页、亲子共读），统一裁切为 1600×760 存入 `frontend/images/banners/`；`index.html` 三处 `img` 改指向新图并更新 `alt`；`.tang-carousel-item::after` 增加左侧暗色渐变遮罩，保证白色标题在实景照片上清晰可读。
