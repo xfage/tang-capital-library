@@ -305,3 +305,35 @@ d:/html/高级网页设计I 三级项目报告2026.doc 根据项目内容填写�
 **产出与修改**：将 .doc 模板转换为 docx，填写封面学号姓名、14 项项目信息（选题来源、开发起止时间等不确定项标红），补写“一、项目需求和实现”与“三、AI 使用说明与项目总结”正文；用无头 Chrome 截取首页、列表、详情、个人中心、登录、AI 对话、后台仪表盘、数据库、接口响应、Git 记录与 GitHub 仓库等页面，生成 15 页报告并导出 PDF 预览。同时修复 AI 流式首字延迟：请求体增加 `enable_thinking: false`，首字返回从超时降到 1 秒内。
 
 ---
+
+
+## 记录 18
+
+- **时间**：2026-12-12
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+\帮我在git上发布网址，让我可以打开
+我发布上去后，点击进去的是readme文档，不应该是首页吗
+能不能显示首页
+显示这个 首都图书馆 · 首页
+https://xfage.github.io/tang-capital-library/frontend/index.html 把网址放进项目报告里
+\
+**产出与修改**：GitHub Pages 由 main 分支根目录托管，新增根 index.html 入口页并改为跳转 rontend/index.html（此前无 index.html 时 Jekyll 会把 readme 渲染为首页）；	ang_home.js 增加静态托管兜底数据，纯静态环境首页活动/馆藏正常显示；报告信息表「发布地址」补充在线预览链接，2.2.6 增加在线访问地址段落，同步中文名副本并重新导出 PDF。
+
+---
+
+
+## 记录 19
+
+- **时间**：2026-12-13
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+\C:\Users\xfage\Desktop\font_5244697_1xqtjsndu3o这是我上网找到的图标替换原有的
+\
+**产出与修改**：将 iconfont 项目「唐翊斌2026」（id 5244697）的 iconfont.woff2/.woff/.ttf 复制到 rontend/fonts/ 并重命名为 	ang_iconfont.*；重写 rontend/css/tang_icons.css，用 @font-face + ::before 字形码替换原来的 SVG 蒙版方案，23 个图标类名保持不变（HTML/JS 无需改动），仍为全本地字体、零 CDN。
+
+---
