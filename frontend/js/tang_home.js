@@ -69,38 +69,38 @@
   const tangDemoActivities = [
     {
       id: 1, category_name: '讲座', title: '京韵书香：北京中轴线的历史文脉',
-      cover: 'images/tang_cover_lecture.svg',
+      cover: 'images/activities/tang_activity_1.jpg',
       summary: '从永定门到钟鼓楼，一条中轴线串起北京城七百年的营造智慧。本期讲座结合馆藏舆图与老照片，讲述中轴线背后的城市故事。',
       start_time: '2026-12-05 14:00:00', location: '首图报告厅（一层东侧）'
     },
     {
       id: 2, category_name: '展览', title: '数字阅读体验展：从竹简到电子书',
-      cover: 'images/tang_cover_exhibition.svg',
+      cover: 'images/activities/tang_activity_2.jpg',
       summary: '一次跨越两千年的阅读媒介之旅。展览以实物、互动屏与馆藏文献相结合，呈现书写与阅读方式的演变。',
       start_time: '2026-12-06 09:00:00', location: '一层展览厅'
     },
     {
       id: 3, category_name: '少儿', title: '少儿绘本剧场《小种子旅行记》',
-      cover: 'images/tang_cover_kids.svg',
+      cover: 'images/activities/tang_activity_3.jpg',
       summary: '用绘本、音乐与手偶讲述一颗小种子的四季旅程，适合 4—8 岁儿童与家长共同参与。',
       start_time: '2026-12-07 10:00:00', location: '少儿阅览区故事屋'
     }
   ];
   const tangDemoBooks = [
     {
-      id: 1, title: '北京城记', author: '王军', cover: 'images/tang_cover_book1.svg',
+      id: 1, title: '北京城记', author: '王军', cover: 'images/books/tang_book_1.jpg',
       available: 1, views: 421
     },
     {
-      id: 2, title: '红楼梦', author: '曹雪芹', cover: 'images/tang_cover_book2.svg',
+      id: 2, title: '红楼梦', author: '曹雪芹', cover: 'images/books/tang_book_2.jpg',
       available: 1, views: 962
     },
     {
-      id: 3, title: '平凡的世界', author: '路遥', cover: 'images/tang_cover_book3.svg',
+      id: 3, title: '平凡的世界', author: '路遥', cover: 'images/books/tang_book_3.jpg',
       available: 1, views: 738
     },
     {
-      id: 4, title: '万物简史', author: '比尔·布莱森', cover: 'images/tang_cover_book4.svg',
+      id: 4, title: '万物简史', author: '比尔·布莱森', cover: 'images/books/tang_book_4.jpg',
       available: 1, views: 356
     }
   ];

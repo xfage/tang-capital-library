@@ -258,3 +258,15 @@ INSERT INTO `tang_admin_log` (`user_id`, `username`, `action`, `target`, `detail
 - `tang_favorite.user_id`、`tang_comment.user_id`、`tang_admin_log.user_id` → `tang_user.id`
 - `tang_favorite` 对 `(user_id, target_type, target_id)` 建立唯一键，避免重复收藏。
 - 删除用户时收藏与评论级联删除；分类被内容引用时不允许删除（业务层校验）。
+
+## 五、封面图更新记录（2026-12-13）
+
+活动与馆藏封面由本地 SVG 占位图替换为下载到 `frontend/images/activities/`、`frontend/images/books/` 的真实图片，执行语句如下（`tang_init.sql` 中已同步为相同路径）：
+
+```sql
+-- 活动封面（10 条）
+UPDATE tang_activity SET cover = CONCAT('images/activities/tang_activity_', id, '.jpg') WHERE id BETWEEN 1 AND 10;
+
+-- 馆藏封面（12 条）
+UPDATE tang_book SET cover = CONCAT('images/books/tang_book_', id, '.jpg') WHERE id BETWEEN 1 AND 12;
+```

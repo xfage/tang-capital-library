@@ -890,7 +890,9 @@ button {
 .tang-book-card-cover img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* 书封为竖版 3:4，用 contain 保证书名与封面完整显示 */
+  object-fit: contain;
+  background: #fff;
 }
 
 .tang-book-card-body {

@@ -337,3 +337,18 @@ https://xfage.github.io/tang-capital-library/frontend/index.html 把网址放进
 **产出与修改**：将 iconfont 项目「唐翊斌2026」（id 5244697）的 iconfont.woff2/.woff/.ttf 复制到 rontend/fonts/ 并重命名为 	ang_iconfont.*；重写 rontend/css/tang_icons.css，用 @font-face + ::before 字形码替换原来的 SVG 蒙版方案，23 个图标类名保持不变（HTML/JS 无需改动），仍为全本地字体、零 CDN。
 
 ---
+
+
+## 记录 20
+
+- **时间**：2026-12-13
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+我认为像这种需要用到图片的地方，应该换成对应书籍和与活动相关的图片才对，而不是自己生成图片，
+你应该上网上找对应的资源，下载到本地并使用
+```
+
+**产出与修改**：从公开图片搜索与图书电商检索与书名、活动主题对应的图片，人工比对后裁切为 300×400（书封 3:4）与 800×500（活动 16:10），保存到 `frontend/images/books/`（12 张）与 `frontend/images/activities/`（10 张）；同步更新 `backend/sql/tang_init.sql`、本机数据库的 `tang_activity.cover` 与 `tang_book.cover`、首页静态兜底数据 `tang_home.js`；`.tang-book-card-cover img` 改为 `object-fit: contain` + 白底，避免竖版书封被裁掉书名。
