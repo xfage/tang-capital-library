@@ -270,3 +270,21 @@ UPDATE tang_activity SET cover = CONCAT('images/activities/tang_activity_', id, 
 -- 馆藏封面（12 条）
 UPDATE tang_book SET cover = CONCAT('images/books/tang_book_', id, '.jpg') WHERE id BETWEEN 1 AND 12;
 ```
+
+
+## 六、新增数据记录（2026-12-13）
+
+新增 2 本馆藏与 3 场活动，封面图片同步下载至本地 `frontend/images/books/`、`frontend/images/activities/`，`backend/sql/tang_init.sql` 与根目录 `24001010303-tangyibin.sql` 已同步。
+
+```sql
+INSERT INTO `tang_book` (`id`, `category_id`, `title`, `author`, `publisher`, `isbn`, `cover`, `summary`, `content`, `location`, `available`, `views`, `status`, `created_at`) VALUES
+(13, 11, '四世同堂', '老舍', '人民文学出版社', '9787020024049', 'images/books/tang_book_13.jpg', '以小羊圈胡同祁家四代人的命运为线索，写尽北平沦陷八年的屈辱、坚守与人心。', '……', '三层中文图书借阅区 B-06-08', 1, 486, 1, '2026-12-13 10:00:00'),
+(14, 11, '穆斯林的葬礼', '霍达', '北京十月文艺出版社', '9787530203194', 'images/books/tang_book_14.jpg', '以一个穆斯林家族三代人的命运浮沉，交织爱情、信仰与时代变迁的茅盾文学奖长篇。', '……', '三层中文图书借阅区 B-07-04', 1, 352, 1, '2026-12-13 10:10:00');
+
+INSERT INTO `tang_activity` (`id`, `category_id`, `title`, `cover`, `summary`, `content`, `start_time`, `end_time`, `location`, `views`, `status`, `created_at`) VALUES
+(11, 4, '老舍与北京城：《四世同堂》共读沙龙', 'images/activities/tang_activity_11.jpg', '围绕《四世同堂》中的小羊圈胡同与北平生活，邀请老舍研究者与读者共读片段。', '……', '2026-12-21 14:00:00', '2026-12-21 16:00:00', '二层多功能厅', 128, 1, '2026-12-13 10:20:00'),
+(12, 2, '京城旧影：百年北京老照片特展', 'images/activities/tang_activity_12.jpg', '从清末城門到上世纪八十年代的街巷，百余幅馆藏与征集老照片，呈现北京城的日常与变迁。', '……', '2026-12-22 09:00:00', '2027-01-10 17:00:00', '一层展览厅', 96, 1, '2026-12-13 10:30:00'),
+(13, 4, '古籍修复技艺体验工作坊', 'images/activities/tang_activity_13.jpg', '在修复师指导下认识纸张、糨糊与工具，动手完成一页线装书的补纸与装订。', '……', '2026-12-19 14:00:00', '2026-12-19 16:00:00', '三层古籍修复室', 74, 1, '2026-12-13 10:40:00');
+```
+
+执行后馆藏共 14 条、活动共 13 条。

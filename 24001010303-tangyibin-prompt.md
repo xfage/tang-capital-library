@@ -394,3 +394,17 @@ https://xfage.github.io/tang-capital-library/frontend/index.html 把网址放进
 ```
 
 **产出与修改**：按「学号-姓名-」规范重命名并整理提交文档：`24001010303-tangyibin-prompt.md`、`24001010303-tangyibin-interface.md`、`24001010303-tangyibin-database.md` 移至项目根目录，新增数据库导出 `24001010303-tangyibin.sql` 与报告副本 `24001010303-tangyibin.docx/.pdf`；同步更新 README、AGENTS.md 中的文件引用，重新生成目录结构截图与提示词记录截图，并替换报告中对应图片与说明文字。
+
+
+## 记录 24
+
+- **时间**：2026-12-13
+- **大模型**：DeepSeek-V4.1-Flash
+
+**提示词全文**：
+
+```
+新增2本书，3个活动，对应的图片上网找，下载放到本地
+```
+
+**产出与修改**：新增馆藏《四世同堂》《穆斯林的葬礼》（id 13、14）与活动「老舍与北京城：《四世同堂》共读沙龙」「京城旧影：百年北京老照片特展」「古籍修复技艺体验工作坊」（id 11–13）；5 张配图从图片搜索结果中筛选无水印原图，裁切后保存到 `frontend/images/books/`、`frontend/images/activities/`；同步更新 `backend/sql/tang_init.sql`、根目录 `24001010303-tangyibin.sql` 与 `24001010303-tangyibin-database.md`。
